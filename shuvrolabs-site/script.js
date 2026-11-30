@@ -3,7 +3,7 @@
 
   // ===== SETTINGS =====
   const CONFIG = {
-    // WhatsApp number in international format, digits only. Leave empty to hide the WhatsApp button.
+    // WhatsApp number in international format, digits only.
     whatsappNumber: '8801884810350',
     // Free access key from https://web3forms.com. With a key, the form sends inquiries straight to your inbox.
     // Left empty, the form falls back to opening the visitor's email app.
@@ -13,25 +13,24 @@
   // ====================
 
   document.documentElement.classList.add('js');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // WhatsApp links
+  // WhatsApp links get a ready-made greeting
   const waText = encodeURIComponent('Hi ShuvroLabs! I found you on your website and want to discuss a project.');
   const waUrl = CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}?text=${waText}` : '';
-  if (waUrl) {
-    document.querySelectorAll('[data-whatsapp]').forEach(el => { el.href = waUrl; el.hidden = false; });
-    const floatChat = document.getElementById('float-chat');
-    if (floatChat) {
-      floatChat.href = waUrl;
-      floatChat.setAttribute('aria-label', 'Chat with ShuvroLabs on WhatsApp');
-      const label = floatChat.querySelector('span');
-      if (label) label.textContent = 'WhatsApp us';
-    }
-  }
+  if (waUrl) document.querySelectorAll('[data-whatsapp], #float-chat').forEach(el => { el.href = waUrl; el.hidden = false; });
 
-  // Header + mobile menu
+  // ---------- Header, mobile menu, mega menu ----------
   const header = document.getElementById('site-header');
   const toggle = document.getElementById('menu-toggle');
   const nav = document.getElementById('main-nav');
+  const megaItems = [...document.querySelectorAll('.has-mega')];
+  const closeMega = (except) => megaItems.forEach(item => {
+    if (item === except) return;
+    item.classList.remove('open');
+    const b = item.querySelector('.mega-toggle');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  });
   const closeMenu = () => {
     if (!nav || !toggle) return;
     nav.classList.remove('open');
@@ -50,30 +49,41 @@
       toggle.setAttribute('aria-label', opening ? 'Close menu' : 'Open menu');
       document.body.classList.toggle('menu-is-open', opening);
     });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-    window.addEventListener('resize', () => { if (window.innerWidth > 960) closeMenu(); });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { closeMenu(); closeMega(); }));
+    window.addEventListener('resize', () => { if (window.innerWidth > 1100) closeMenu(); });
   }
+  megaItems.forEach(item => {
+    const btn = item.querySelector('.mega-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const opening = !item.classList.contains('open');
+      closeMega(item);
+      item.classList.toggle('open', opening);
+      btn.setAttribute('aria-expanded', String(opening));
+    });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.has-mega')) closeMega(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMega(); closeMenu(); } });
   if (header) {
     const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 10);
     window.addEventListener('scroll', updateHeader, { passive: true });
     updateHeader();
   }
 
-  // Reveal on scroll
-  const revealTargets = document.querySelectorAll('.section-head, .service-card, .work-card, .price-card, .process li, .offer-box, .about-grid > *, .coffee-card, .help-card, .faq-list, .contact-form');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if ('IntersectionObserver' in window && !reduce) {
+  // ---------- Reveal on scroll ----------
+  const revealTargets = document.querySelectorAll('.section-head, .head-row, .svc-card, .need-card, .work-card, .why-card, .ind-card, .step-card, .price-card, .offer-box, .home-posts .post-card, .coffee-card, .help-card, .faq-list, .small-card, .approach, .banner-strip, .story-grid > *');
+  if ('IntersectionObserver' in window && !reduceMotion) {
     revealTargets.forEach(el => el.setAttribute('data-reveal', ''));
     const io = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) { entry.target.classList.add('revealed'); obs.unobserve(entry.target); }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
     revealTargets.forEach(el => io.observe(el));
   }
 
-  // Filter tabs (services and projects)
+  // ---------- Filter tabs ----------
   const setupFilter = (buttonSelector, itemSelector, key, attr) => {
     const buttons = [...document.querySelectorAll(buttonSelector)];
     const items = [...document.querySelectorAll(itemSelector)];
@@ -91,19 +101,10 @@
       });
     }));
   };
-  setupFilter('[data-sfilter]', '.service-card', 'sfilter', 'data-group');
+  setupFilter('[data-sfilter]', '.svc-card[data-group]', 'sfilter', 'data-group');
   setupFilter('[data-filter]', '.work-card', 'filter', 'data-category');
 
-  // Pre-select a service in the form
-  const serviceSelect = document.getElementById('service-select');
-  document.querySelectorAll('[data-service]').forEach(el => {
-    el.addEventListener('click', () => {
-      const service = el.dataset.service;
-      if (serviceSelect && service) serviceSelect.value = service;
-    });
-  });
-
-  // Copy helper
+  // ---------- Copy helper ----------
   const copyText = async (text) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -145,7 +146,7 @@
       e.preventDefault();
       const data = { title: 'ShuvroLabs', text: 'Websites, apps, video and marketing for growing businesses.', url: 'https://www.shuvrolabs.tech/' };
       if (navigator.share) {
-        try { await navigator.share(data); } catch (err) { /* user closed the share sheet */ }
+        try { await navigator.share(data); } catch (err) { /* share sheet closed */ }
         return;
       }
       const ok = await copyText(data.url);
@@ -159,31 +160,68 @@
   }
 
   // Year
-  const year = document.getElementById('current-year');
-  if (year) year.textContent = String(new Date().getFullYear());
+  document.querySelectorAll('.js-year').forEach(el => { el.textContent = String(new Date().getFullYear()); });
 
-  // Contact form
+  // ---------- Cursor dot (desktop only) ----------
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const dot = document.createElement('div');
+    dot.className = 'cursor-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(dot);
+    let x = 0, y = 0, cx = 0, cy = 0, running = false;
+    const loop = () => {
+      cx += (x - cx) * 0.22;
+      cy += (y - cy) * 0.22;
+      dot.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      if (Math.abs(x - cx) > 0.3 || Math.abs(y - cy) > 0.3) requestAnimationFrame(loop); else running = false;
+    };
+    window.addEventListener('mousemove', (e) => {
+      x = e.clientX; y = e.clientY;
+      dot.classList.add('on');
+      dot.classList.toggle('big', !!e.target.closest('a, button, summary, label, input, select, textarea'));
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => dot.classList.remove('on'));
+  }
+
+  // ---------- Contact form ----------
   const form = document.getElementById('contact-form');
   if (!form) return;
   const status = document.getElementById('form-feedback');
   const submitButton = form.querySelector('.submit-button');
-  const contactEmail = CONFIG.contactEmail;
+  const serviceBoxes = [...form.querySelectorAll('input[name="services"]')];
+
+  // Pre-select a service from the link, e.g. /contact/?service=web
+  const wanted = new URLSearchParams(window.location.search).get('service');
+  if (wanted) serviceBoxes.forEach(box => { if (box.dataset.key === wanted) box.checked = true; });
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (status) status.textContent = '';
     const values = new FormData(form);
     if (values.get('botcheck')) return;
-    const name = String(values.get('name') || '').trim();
-    const email = String(values.get('email') || '').trim();
-    const service = String(values.get('service') || '').trim();
-    const message = String(values.get('message') || '').trim();
-    const phone = String(values.get('phone') || '').trim();
-    if (!name || !email || !service || message.length < 10) {
+    const services = serviceBoxes.filter(b => b.checked).map(b => b.value);
+    if (serviceBoxes.length && !services.length) {
+      status.textContent = 'Please choose at least one service in step 1.';
+      serviceBoxes[0].focus();
+      return;
+    }
+    if (!form.reportValidity()) return;
+    const get = (k) => String(values.get(k) || '').trim();
+    const name = get('name');
+    const email = get('email');
+    const phone = get('phone');
+    const company = get('company');
+    const budget = get('budget') || 'Not sure yet';
+    const timeline = get('timeline') || 'Flexible';
+    const message = get('message');
+    const service = services.join(', ');
+    if (!name || !email || message.length < 10) {
       status.textContent = 'Please complete all required fields before sending.';
       return;
     }
     const subject = `[ShuvroLabs Project Inquiry] ${service} — ${name}`;
-    const body = `Hello ShuvroLabs,\n\nI'd like to discuss a new project.\n\nName: ${name}\nEmail: ${email}\nPhone/WhatsApp: ${phone || '-'}\nInterested in: ${service}\n\nProject details:\n${message}\n\nThank you,\n${name}`;
+    const body = `Hello ShuvroLabs,\n\nI'd like to discuss a new project.\n\nName: ${name}\nEmail: ${email}\nPhone/WhatsApp: ${phone || '-'}\nBusiness/website: ${company || '-'}\nInterested in: ${service}\nBudget: ${budget}\nTimeline: ${timeline}\n\nProject details:\n${message}\n\nThank you,\n${name}`;
     if (CONFIG.web3formsKey) {
       submitButton.disabled = true;
       status.textContent = 'Sending your inquiry...';
@@ -191,20 +229,20 @@
         const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject, from_name: 'ShuvroLabs Website', name, email, phone, service, message })
+          body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject, from_name: 'ShuvroLabs Website', name, email, phone, company, service, budget, timeline, message })
         });
         const result = await response.json();
         if (!result.success) throw new Error(result.message || 'Send failed');
         form.reset();
         status.textContent = 'Thank you! Your inquiry has been sent. We will reply within 24 hours.';
       } catch (error) {
-        status.textContent = `Sorry, the message could not be sent. Please email us at ${contactEmail}.`;
+        status.textContent = `Sorry, the message could not be sent. Please email us at ${CONFIG.contactEmail} or WhatsApp 01884-810350.`;
       } finally {
         submitButton.disabled = false;
       }
       return;
     }
     status.textContent = 'Your email app should open with the inquiry ready. Press Send there to finish.';
-    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 })();

@@ -26,49 +26,14 @@ FB = 'https://www.facebook.com/profile.php?id=61595728853182'
 LI = 'https://www.linkedin.com/company/144095780/'
 MSG = 'https://m.me/61595728853182'
 
-COFFEE_SVG = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v3M11.5 2.5v3"/></svg>'
-CHAT_SVG = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.5 19z"/></svg>'
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_parts as SP
+import build_site
 
-HEADER = f'''  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/" aria-label="ShuvroLabs home">
-        <img class="brand-mark" src="/assets/shuvrolabs-mark-dark.png" alt="" width="40" height="36" />
-        <span class="brand-name">ShuvroLabs<small>Digital Service Company</small></span>
-      </a>
-      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
-        <a href="/#services">Services</a>
-        <a href="/#work">Work</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/blog/">Blog</a>
-        <a href="/#about">About</a>
-        <a href="/#support" class="nav-mobile-only">Support us</a>
-        <a href="/#contact" class="btn btn-primary nav-mobile-only">Start a project</a>
-      </nav>
-      <div class="header-actions">
-        <a class="btn btn-coffee btn-sm" href="/#support">{COFFEE_SVG}<span>Buy me a coffee</span></a>
-        <a class="btn btn-primary btn-sm header-cta" href="/#contact">Start a project</a>
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
-      </div>
-    </div>
-  </header>'''
-
-FOOTER = f'''  <a class="float-chat" href="{MSG}" target="_blank" rel="noopener noreferrer" aria-label="Chat with ShuvroLabs">{CHAT_SVG}<span>Chat with us</span></a>
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand brand-light" href="/" aria-label="ShuvroLabs home"><img class="brand-mark" src="/assets/shuvrolabs-mark.png" alt="" width="40" height="36" /><span class="brand-name">ShuvroLabs<small>Digital Service Company</small></span></a>
-          <p>Websites, apps, video and marketing for growing businesses. Based in Chattogram, working worldwide.</p>
-          <a class="btn btn-coffee btn-sm" href="/#support">{COFFEE_SVG}<span>Buy me a coffee</span></a>
-        </div>
-        <div class="footer-col"><h4>Explore</h4><a href="/#services">Services</a><a href="/#work">Our work</a><a href="/#pricing">Pricing</a><a href="/blog/">Blog</a><a href="/#about">About</a></div>
-        <div class="footer-col"><h4>Guides</h4>{''.join(f'<a href="/blog/{p["slug"]}/" lang="bn">{html.escape(p["title"].split(":")[0])}</a>' for p in POSTS[:4])}<a href="/blog/" lang="bn">সব লেখা →</a></div>
-        <div class="footer-col"><h4>Connect</h4><a href="/#contact">Start a project</a><a href="{FB}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-      </div>
-      <div class="footer-bottom"><span>© 2025 ShuvroLabs. All rights reserved.</span><span>Muhammad Hossain, Founder &amp; CEO</span><a href="#top">Back to top ↑</a></div>
-    </div>
-  </footer>'''
+COFFEE_SVG = SP.ic('coffee')
+HEADER = '  ' + SP.header('blog')
+FOOTER = '  ' + SP.footer(build_site.guides_links(POSTS))
 
 
 def head(title, desc, url, extra=''):
@@ -88,16 +53,16 @@ def head(title, desc, url, extra=''):
   <meta property="og:image" content="{SITE}/assets/shuvrolabs-original.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  {SP.FONTS}
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/blog/blog.css" />
+  <script src="/script.js" defer></script>
   <script src="/blog/blog.js" defer></script>
   <meta name="google-adsense-account" content="ca-pub-7237759996121208" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7237759996121208" crossorigin="anonymous"></script>
 {extra}</head>
 <body class="blog-body" id="top">
+{SP.SPRITE}
 '''
 
 
@@ -178,31 +143,46 @@ for p in POSTS:
     open(os.path.join(OUT, p['slug'], 'index.html'), 'w', encoding='utf-8').write(page)
 
 # blog index
-cards = ''.join(f'''<a class="post-card" href="/blog/{p['slug']}/"><span class="post-tag">{p['tag']}</span><h2>{html.escape(p['title'])}</h2><p>{html.escape(p['desc'])}</p><span class="read-more">পড়ুন · {p['read']} <span aria-hidden="true">→</span></span></a>''' for p in POSTS)
+cards = ''.join(f'''<a class="post-card" href="/blog/{p['slug']}/" data-tag="{p['tag']}"><span class="post-tag">{p['tag']}</span><h2>{html.escape(p['title'])}</h2><p>{html.escape(p['desc'])}</p><span class="read-more">পড়ুন · {p['read']} <span aria-hidden="true">→</span></span></a>''' for p in POSTS)
+tags = []
+for p in POSTS:
+    if p['tag'] not in tags:
+        tags.append(p['tag'])
+tag_tabs = ''.join(f'<button class="tab" type="button" data-tag="{t}" aria-pressed="false">{t.title().replace('Seo', 'SEO')} <b>{sum(1 for p in POSTS if p["tag"] == t)}</b></button>' for t in tags)
 title = 'ShuvroLabs Blog — ওয়েবসাইট, টেক ও ডিজিটাল মার্কেটিং গাইড'
 desc = 'বাংলায় সহজ ভাষায় ওয়েবসাইট বানানো, ল্যাপটপ কেনা, Facebook মার্কেটিং আর ছোট ব্যবসার ডিজিটাল গ্রোথ নিয়ে প্র্যাকটিক্যাল গাইড।'
 schema = ld({'@context': 'https://schema.org', '@type': 'Blog', 'name': 'ShuvroLabs Blog', 'url': SITE + '/blog/', 'inLanguage': 'bn',
              'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': f'{SITE}/blog/{p["slug"]}/'} for p in POSTS]})
 page = head(title, desc, SITE + '/blog/', schema) + HEADER + f'''
   <main id="main">
-    <section class="blog-hero">
+    <section class="blog-hero blog-hero-dark dark dots glow-a">
       <div class="container">
-        <div class="eyebrow">ShuvroLabs Blog</div>
-        <h1>ওয়েবসাইট, টেক আর ডিজিটাল মার্কেটিং — সহজ বাংলায়।</h1>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>ShuvroLabs guides &amp; playbooks</span>
+        <h1>ওয়েবসাইট, টেক আর ডিজিটাল মার্কেটিং — <span class="text-hl">সহজ বাংলায়।</span></h1>
         <p>ছোট ব্যবসা, ছাত্র আর নতুন উদ্যোক্তাদের জন্য প্র্যাকটিক্যাল গাইড। যা নিজেরা কাজ করে শিখেছি, তাই লিখি।</p>
+        <label class="blog-search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search guides</span><input type="search" id="post-search" placeholder="গাইড খুঁজুন: ওয়েবসাইট, Facebook, SEO..." autocomplete="off" /></label>
+        <div class="blog-stats"><span><b>{len(POSTS)}</b> free guides</span><span><b>বাংলা</b> language</span><span><b>Weekly</b> new posts</span></div>
       </div>
     </section>
     <section class="post-list">
-      <div class="container"><div class="post-grid">{cards}</div></div>
+      <div class="container">
+        <div class="tabs post-tabs" role="group" aria-label="Filter by topic"><button class="tab active" type="button" data-tag="all" aria-pressed="true">All <b>{len(POSTS)}</b></button>{tag_tabs}</div>
+        <div class="post-grid">{cards}</div>
+        <p class="post-empty" id="post-empty" hidden>কোনো লেখা মেলেনি। অন্য শব্দ দিয়ে খুঁজুন।</p>
+      </div>
     </section>
   </main>
 ''' + FOOTER + '\n</body>\n</html>\n'
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
 print('built', len(POSTS) + 1, 'pages')
 
+
 # sitemap
 latest = max(p.get('updated', p['date']) for p in POSTS)
-urls=[(SITE+'/','1.0',latest),(SITE+'/blog/','0.8',latest)]+[(f"{SITE}/blog/{p['slug']}/",'0.7',p.get('updated', p['date'])) for p in POSTS]
+urls=[(SITE+'/','1.0',latest),(SITE+'/services/','0.9',latest),(SITE+'/about/','0.7',latest),(SITE+'/contact/','0.8',latest),(SITE+'/blog/','0.8',latest)]+[(f"{SITE}/blog/{p['slug']}/",'0.7',p.get('updated', p['date'])) for p in POSTS]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority></url>\n' for u,pr,lm in urls)+'</urlset>\n'
 open(os.path.join(ROOT, 'shuvrolabs-site', 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
 print('sitemap', len(urls))
+
+# main pages: shared header/footer + latest posts on the homepage
+build_site.main()

@@ -21,29 +21,28 @@
     link.target = '_blank';
   });
 
-  const header = document.getElementById('site-header');
-  const toggle = document.getElementById('menu-toggle');
-  const nav = document.getElementById('main-nav');
-  if (toggle && nav) {
-    const closeMenu = () => {
-      nav.classList.remove('open');
-      toggle.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-      document.body.classList.remove('menu-is-open');
-    };
-    toggle.addEventListener('click', () => {
-      const opening = !nav.classList.contains('open');
-      nav.classList.toggle('open', opening);
-      toggle.classList.toggle('open', opening);
-      toggle.setAttribute('aria-expanded', String(opening));
-      document.body.classList.toggle('menu-is-open', opening);
+  // Blog index: search + topic tabs
+  const search = document.getElementById('post-search');
+  const cards = [...document.querySelectorAll('.post-grid .post-card')];
+  const tabs = [...document.querySelectorAll('.post-tabs .tab')];
+  const empty = document.getElementById('post-empty');
+  let tag = 'all';
+  const apply = () => {
+    const q = (search ? search.value : '').trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(card => {
+      const ok = (tag === 'all' || card.dataset.tag === tag) && (!q || card.textContent.toLowerCase().includes(q));
+      card.hidden = !ok;
+      if (ok) shown++;
     });
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-  }
-  if (header) {
-    const update = () => header.classList.toggle('scrolled', window.scrollY > 22);
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-  }
+    if (empty) empty.hidden = shown > 0;
+  };
+  if (search) search.addEventListener('input', apply);
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tag = t.dataset.tag;
+    tabs.forEach(b => { b.classList.toggle('active', b === t); b.setAttribute('aria-pressed', String(b === t)); });
+    apply();
+  }));
+
+  // Header, menu and footer behaviour come from /script.js.
 })();

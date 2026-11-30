@@ -16,7 +16,7 @@ Each post is two things:
    Tags in use: `TECH GUIDE`, `WEBSITE`, `MARKETING`, `LOCAL SEO`, `CAREER`, `VIDEO`, `APP`.
 2. The article body in `blog-src/posts/<slug>.html` — plain HTML fragment, no `<html>`/`<head>`.
 
-Then run `python3 tools/build_blog.py`. It rebuilds every blog page, the blog index, related links, footer and `shuvrolabs-site/sitemap.xml`. Never hand-edit files under `shuvrolabs-site/blog/`.
+Then run `python3 tools/build_blog.py`. It rebuilds every blog page, the blog index, related links, footer, the "Latest from our Bangla blog" cards on the homepage (between the `LATEST_POSTS` markers in `shuvrolabs-site/index.html`) and `shuvrolabs-site/sitemap.xml`, then runs `tools/build_site.py`, which refills the shared header, footer and the homepage "Latest from our Bangla blog" cards on the main pages. Never hand-edit files under `shuvrolabs-site/blog/`, or the text between `SITE:` / `LATEST_POSTS` marker comments; the shared header, footer and service list live in `tools/site_parts.py`.
 
 ## Writing rules
 
@@ -39,7 +39,7 @@ Then run `python3 tools/build_blog.py`. It rebuilds every blog page, the blog in
   Posts without their own affiliate button get a small affiliate box automatically from `tools/build_blog.py` (10 Minute School for `TECH GUIDE`/`VIDEO`, 10 Minute School + DataHost BD for `CAREER`, DataHost BD + BDWebs for the rest).
   If a post has any affiliate button, it must start with
   `<p class="disclosure">এই লেখার কিছু লিংক affiliate লিংক। সেখান থেকে কিনলে ShuvroLabs সামান্য কমিশন পায়, আপনার দাম বাড়ে না।</p>`
-- Closing call to action, matched to the topic, pointing to `/#pricing`, `/#offer` or `/#contact`:
+- Closing call to action, matched to the topic, pointing to `/#pricing`, `/#offer`, `/contact/` or `/services/#web` (also `#apps`, `#marketing`, `#seo`, `#branding`, `#video`):
   ```html
   <div class="cta-box">
   <h2>…</h2>

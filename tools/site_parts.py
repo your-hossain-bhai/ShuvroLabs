@@ -53,6 +53,10 @@ SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tru
     <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></symbol>
     <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
   </defs>
 </svg>'''
 
@@ -78,6 +82,30 @@ SERVICES = [
 ]
 
 
+LANGS = [('en','English'),('bn','বাংলা'),('hi','हिन्दी'),('ur','اردو'),('ar','العربية'),('zh-CN','中文'),('es','Español'),('fr','Français'),('de','Deutsch'),('pt','Português'),('ru','Русский'),('ja','日本語'),('ko','한국어'),('ms','Bahasa Melayu'),('id','Bahasa Indonesia'),('tr','Türkçe'),('it','Italiano')]
+
+
+def prefs():
+    langs = ''.join(f'<button type="button" class="pref-opt" data-lang="{c}" lang="{c}">{n}</button>' for c, n in LANGS if c not in ('en', 'bn'))
+    return f'''<div class="pref">
+          <button class="icon-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" title="Language / ভাষা">{ic('globe')}<span class="lang-code notranslate" translate="no">EN</span></button>
+          <div class="pref-menu lang-menu notranslate" id="lang-menu" translate="no" hidden>
+            <div class="pref-quick"><button type="button" class="pref-opt" data-lang="en">English</button><button type="button" class="pref-opt" data-lang="bn" lang="bn">বাংলা</button></div>
+            <div class="pref-label">More languages</div>
+            <div class="pref-grid">{langs}</div>
+            <p class="pref-note">Translations other than the original page use Google Translate.</p>
+          </div>
+        </div>
+        <div class="pref">
+          <button class="icon-btn" id="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" title="Theme: system">{ic('sun', 'ic t-light')}{ic('moon', 'ic t-dark')}{ic('monitor', 'ic t-system')}<span class="sr-only">Theme</span></button>
+          <div class="pref-menu theme-menu" id="theme-menu" hidden>
+            <button type="button" class="pref-opt" data-theme-set="light">{ic('sun')} Light</button>
+            <button type="button" class="pref-opt" data-theme-set="dark">{ic('moon')} Dark</button>
+            <button type="button" class="pref-opt" data-theme-set="system">{ic('monitor')} System</button>
+          </div>
+        </div>'''
+
+
 def nav_link(href, label, key, active):
     cur = ' aria-current="page"' if key == active else ''
     return f'<a class="nav-link" href="{href}"{cur}>{label}</a>'
@@ -95,7 +123,7 @@ def header(active=''):
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="ShuvroLabs home">
         <img class="brand-mark" src="/assets/shuvrolabs-mark-dark.png" alt="" width="40" height="36" />
-        <span class="brand-name">ShuvroLabs<small>Your Vision. Our Creation.</small></span>
+        <span class="brand-name notranslate" translate="no">ShuvroLabs<small>Your Vision. Our Creation.</small></span>
       </a>
       <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         <div class="nav-pill">
@@ -116,6 +144,7 @@ def header(active=''):
         <a href="/contact/" class="btn btn-primary nav-mobile-only">Discuss your project {ic('arrow-up')}</a>
       </nav>
       <div class="header-actions">
+        {prefs()}
         <a class="btn btn-coffee btn-sm" href="/#support" aria-label="Buy me a coffee">{ic('coffee')}<span>Coffee</span></a>
         <a class="btn btn-primary btn-sm header-cta" href="/contact/">Discuss your project {ic('arrow-up')}</a>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -137,7 +166,7 @@ def footer(guides='', cta=True):
       {cta_html}
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand brand-light" href="/" aria-label="ShuvroLabs home"><img class="brand-mark" src="/assets/shuvrolabs-mark.png" alt="" width="40" height="36" /><span class="brand-name">ShuvroLabs<small>Digital Service Company</small></span></a>
+          <a class="brand brand-light" href="/" aria-label="ShuvroLabs home"><img class="brand-mark" src="/assets/shuvrolabs-mark.png" alt="" width="40" height="36" /><span class="brand-name notranslate" translate="no">ShuvroLabs<small>Digital Service Company</small></span></a>
           <p class="footer-motto">Your Vision. <span>Our Creation.</span></p>
           <p>ShuvroLabs is a digital service company in Chattogram, Bangladesh. We build websites and apps, design brands, edit videos and run marketing for growing businesses.</p>
           <ul class="footer-contact">
@@ -156,6 +185,7 @@ def footer(guides='', cta=True):
   </footer>'''
 
 
-FONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com" />
+FONTS = '''<script>(function(){try{var t=localStorage.getItem('sl-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />'''

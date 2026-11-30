@@ -71,6 +71,106 @@
     updateHeader();
   }
 
+
+  // ---------- Theme: light / dark / system ----------
+  const themeBtn = document.getElementById('theme-btn');
+  const themeMenu = document.getElementById('theme-menu');
+  const langBtn = document.getElementById('lang-btn');
+  const langMenu = document.getElementById('lang-menu');
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } }
+  };
+  const applyTheme = (mode) => {
+    if (mode === 'light' || mode === 'dark') document.documentElement.setAttribute('data-theme', mode);
+    else { document.documentElement.removeAttribute('data-theme'); mode = 'system'; }
+    if (themeBtn) { themeBtn.dataset.state = mode; themeBtn.title = `Theme: ${mode}`; }
+    document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeSet === mode)));
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      const dark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (!meta.dataset.light) meta.dataset.light = meta.content;
+      meta.content = dark ? '#0b1120' : meta.dataset.light;
+    }
+  };
+  applyTheme(store.get('sl-theme') || 'system');
+  document.querySelectorAll('[data-theme-set]').forEach(b => {
+    b.setAttribute('role', 'menuitemradio');
+    b.addEventListener('click', () => {
+      const mode = b.dataset.themeSet;
+      store.set('sl-theme', mode === 'system' ? null : mode);
+      applyTheme(mode);
+      closePrefs();
+    });
+  });
+
+  // ---------- Language: original page, or Google Translate into any language ----------
+  const origLang = (document.documentElement.lang || 'en').slice(0, 2);
+  const LABELS = { en: 'EN', bn: 'বাং' };
+  const cookieDomains = () => {
+    const h = location.hostname;
+    const parts = h.split('.');
+    const list = ['', h, '.' + h];
+    if (parts.length > 2) list.push('.' + parts.slice(-2).join('.'));
+    return list;
+  };
+  const setTransCookie = (value) => {
+    cookieDomains().forEach(d => {
+      const dom = d ? `;domain=${d}` : '';
+      document.cookie = value
+        ? `googtrans=${value};path=/${dom}`
+        : `googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/${dom}`;
+    });
+  };
+  const target = store.get('sl-lang') || origLang;
+  if (langBtn) {
+    const code = langBtn.querySelector('.lang-code');
+    if (code) code.textContent = LABELS[target] || target.slice(0, 2).toUpperCase();
+  }
+  document.querySelectorAll('.pref-opt[data-lang]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === target)));
+  if (target !== origLang) {
+    setTransCookie(`/${origLang}/${target}`);
+    const holder = document.createElement('div');
+    holder.id = 'gt-el';
+    document.body.appendChild(holder);
+    window.googleTranslateElementInit = () => {
+      try { new window.google.translate.TranslateElement({ pageLanguage: origLang, autoDisplay: false }, 'gt-el'); } catch (e) { /* translation unavailable */ }
+    };
+    const gt = document.createElement('script');
+    gt.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    gt.async = true;
+    document.body.appendChild(gt);
+  } else {
+    setTransCookie(null);
+  }
+  document.querySelectorAll('.pref-opt[data-lang]').forEach(b => b.addEventListener('click', () => {
+    const lang = b.dataset.lang;
+    if (lang === target) { closePrefs(); return; }
+    // English and Bangla are remembered as the reader's language across the whole site.
+    store.set('sl-lang', lang);
+    setTransCookie(lang === origLang ? null : `/${origLang}/${lang}`);
+    location.reload();
+  }));
+
+  // ---------- Small menus ----------
+  const prefPairs = [[langBtn, langMenu], [themeBtn, themeMenu]].filter(([b, m]) => b && m);
+  function closePrefs(except) {
+    prefPairs.forEach(([b, m]) => { if (b === except) return; m.hidden = true; b.setAttribute('aria-expanded', 'false'); });
+  }
+  prefPairs.forEach(([b, m]) => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const opening = m.hidden;
+      closePrefs(b);
+      m.hidden = !opening;
+      b.setAttribute('aria-expanded', String(opening));
+      if (opening) closeMenu();
+    });
+    m.addEventListener('click', (e) => e.stopPropagation());
+  });
+  document.addEventListener('click', () => closePrefs());
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePrefs(); });
+
   // ---------- Reveal on scroll ----------
   const revealTargets = document.querySelectorAll('.section-head, .head-row, .svc-card, .need-card, .work-card, .why-card, .ind-card, .step-card, .price-card, .offer-box, .home-posts .post-card, .coffee-card, .help-card, .faq-list, .small-card, .approach, .banner-strip, .story-grid > *');
   if ('IntersectionObserver' in window && !reduceMotion) {

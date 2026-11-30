@@ -26,27 +26,49 @@ FB = 'https://www.facebook.com/profile.php?id=61595728853182'
 LI = 'https://www.linkedin.com/company/144095780/'
 MSG = 'https://m.me/61595728853182'
 
+COFFEE_SVG = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v3M11.5 2.5v3"/></svg>'
+CHAT_SVG = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.5 19z"/></svg>'
+
 HEADER = f'''  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="ShuvroLabs Home">
-        <span class="brand-emblem"><img src="/assets/shuvrolabs-mark.png" alt="ShuvroLabs logo" /></span>
-        <span class="brand-name">Shuvro<span>Labs</span><small>THE DIGITAL GROWTH STUDIO</small></span>
+      <a class="brand" href="/" aria-label="ShuvroLabs home">
+        <img class="brand-mark" src="/assets/shuvrolabs-mark-dark.png" alt="" width="40" height="36" />
+        <span class="brand-name">ShuvroLabs<small>Digital Service Company</small></span>
       </a>
       <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
         <a href="/#pricing">Pricing</a>
         <a href="/blog/">Blog</a>
         <a href="/#about">About</a>
-        <a href="/#contact" class="mobile-contact">Start a Project <span aria-hidden="true">↗</span></a>
+        <a href="/#support" class="nav-mobile-only">Support us</a>
+        <a href="/#contact" class="btn btn-primary nav-mobile-only">Start a project</a>
       </nav>
-      <a class="nav-cta" href="/#contact">Let's Talk <span class="arrow-circle" aria-hidden="true">↗</span></a>
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span></button>
+      <div class="header-actions">
+        <a class="btn btn-coffee btn-sm" href="/#support">{COFFEE_SVG}<span>Buy me a coffee</span></a>
+        <a class="btn btn-primary btn-sm header-cta" href="/#contact">Start a project</a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
     </div>
   </header>'''
 
-FOOTER = f'''  <a class="float-chat" href="{MSG}" target="_blank" rel="noopener noreferrer" aria-label="Chat with ShuvroLabs"><span class="float-dot"></span>Chat with us</a>
-  <footer class="site-footer"><div class="container"><div class="footer-main"><div class="footer-brand-col"><a class="brand footer-brand" href="/" aria-label="ShuvroLabs home"><span class="brand-emblem"><img src="/assets/shuvrolabs-mark.png" alt="ShuvroLabs logo" /></span><span class="brand-name">Shuvro<span>Labs</span><small>THE DIGITAL GROWTH STUDIO</small></span></a><p>Independent in spirit. Creative by nature.<br/>Building what's next, together.</p><span class="footer-est">✳ ESTABLISHED 2025</span></div><div class="footer-links"><div><h4>EXPLORE</h4><a href="/#services">Services</a><a href="/#pricing">Pricing</a><a href="/blog/">Blog</a><a href="/#about">About Us</a></div><div><h4>GUIDES</h4>{''.join(f'<a href="/blog/{p["slug"]}/">{html.escape(p["title"].split(":")[0])}</a>' for p in POSTS[:4])}<a href="/blog/">সব লেখা →</a></div><div><h4>CONNECT</h4><a href="/#contact">Start a Project</a><a href="{FB}" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></div><div class="footer-bigword" aria-hidden="true">SHUVROLABS<span>✳</span></div><div class="footer-bottom"><span>© 2025 SHUVROLABS. ALL RIGHTS RESERVED.</span><span>MUHAMMAD HOSSAIN — FOUNDER & CEO</span><a href="#top">BACK TO TOP ↑</a></div></div></footer>'''
+FOOTER = f'''  <a class="float-chat" href="{MSG}" target="_blank" rel="noopener noreferrer" aria-label="Chat with ShuvroLabs">{CHAT_SVG}<span>Chat with us</span></a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-light" href="/" aria-label="ShuvroLabs home"><img class="brand-mark" src="/assets/shuvrolabs-mark.png" alt="" width="40" height="36" /><span class="brand-name">ShuvroLabs<small>Digital Service Company</small></span></a>
+          <p>Websites, apps, video and marketing for growing businesses. Based in Chattogram, working worldwide.</p>
+          <a class="btn btn-coffee btn-sm" href="/#support">{COFFEE_SVG}<span>Buy me a coffee</span></a>
+        </div>
+        <div class="footer-col"><h4>Explore</h4><a href="/#services">Services</a><a href="/#work">Our work</a><a href="/#pricing">Pricing</a><a href="/blog/">Blog</a><a href="/#about">About</a></div>
+        <div class="footer-col"><h4>Guides</h4>{''.join(f'<a href="/blog/{p["slug"]}/" lang="bn">{html.escape(p["title"].split(":")[0])}</a>' for p in POSTS[:4])}<a href="/blog/" lang="bn">সব লেখা →</a></div>
+        <div class="footer-col"><h4>Connect</h4><a href="/#contact">Start a project</a><a href="{FB}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 ShuvroLabs. All rights reserved.</span><span>Muhammad Hossain, Founder &amp; CEO</span><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>'''
 
 
 def head(title, desc, url, extra=''):
@@ -55,7 +77,7 @@ def head(title, desc, url, extra=''):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0b0b0d" />
+  <meta name="theme-color" content="#ffffff" />
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(desc)}" />
   <link rel="canonical" href="{url}" />
@@ -68,7 +90,7 @@ def head(title, desc, url, extra=''):
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/blog/blog.css" />
   <script src="/blog/blog.js" defer></script>
@@ -98,6 +120,10 @@ AFF_BY_TAG = {
     'CAREER': ('ক্যারিয়ারের জন্য নতুন স্কিল শিখতে চান?', ['tenms', 'datahostbd']),
 }
 AFF_DEFAULT = ('নিজের ওয়েবসাইট শুরু করতে চান? bKash/Nagad-এ পেমেন্ট করা যায় এমন দেশি হোস্টিং:', ['datahostbd', 'bdwebs'])
+
+
+SUPPORT = ('<aside class="support-mini" aria-label="Support ShuvroLabs"><p>এই লেখা কাজে লাগলে একটা কফি খাওয়াতে পারেন। bKash-এ ছোট সাপোর্টও আমাদের ফ্রি গাইড লিখতে সাহায্য করে।</p>'
+           f'<a class="btn btn-coffee btn-sm" href="/#support">{COFFEE_SVG}<span>Buy me a coffee</span></a></aside>')
 
 
 def aff_box(p, body):
@@ -130,7 +156,7 @@ for p in POSTS:
   <main id="main">
     <section class="blog-hero">
       <div class="container">
-        <div class="section-kicker"><span class="kicker-icon">✳</span> <a href="/blog/">BLOG</a> / {p['tag']}</div>
+        <div class="eyebrow"><a href="/blog/">Blog</a> / {p['tag']}</div>
         <h1>{html.escape(p['title'])}</h1>
         <p>{html.escape(p['desc'])}</p>
         <div class="blog-meta"><span>ShuvroLabs</span><span>{date_bn(p['date'])}</span><span>পড়তে {p['read']}</span></div>
@@ -141,6 +167,7 @@ for p in POSTS:
         <article class="article">
 {body}
 {aff_box(p, body)}
+{SUPPORT}
 {related}
         </article>
       </div>
@@ -151,7 +178,7 @@ for p in POSTS:
     open(os.path.join(OUT, p['slug'], 'index.html'), 'w', encoding='utf-8').write(page)
 
 # blog index
-cards = ''.join(f'''<a class="post-card" href="/blog/{p['slug']}/"><span class="post-tag">{p['tag']}</span><h2>{html.escape(p['title'])}</h2><p>{html.escape(p['desc'])}</p><span class="read-more">পড়ুন · {p['read']} <span aria-hidden="true">↗</span></span></a>''' for p in POSTS)
+cards = ''.join(f'''<a class="post-card" href="/blog/{p['slug']}/"><span class="post-tag">{p['tag']}</span><h2>{html.escape(p['title'])}</h2><p>{html.escape(p['desc'])}</p><span class="read-more">পড়ুন · {p['read']} <span aria-hidden="true">→</span></span></a>''' for p in POSTS)
 title = 'ShuvroLabs Blog — ওয়েবসাইট, টেক ও ডিজিটাল মার্কেটিং গাইড'
 desc = 'বাংলায় সহজ ভাষায় ওয়েবসাইট বানানো, ল্যাপটপ কেনা, Facebook মার্কেটিং আর ছোট ব্যবসার ডিজিটাল গ্রোথ নিয়ে প্র্যাকটিক্যাল গাইড।'
 schema = ld({'@context': 'https://schema.org', '@type': 'Blog', 'name': 'ShuvroLabs Blog', 'url': SITE + '/blog/', 'inLanguage': 'bn',
@@ -160,7 +187,7 @@ page = head(title, desc, SITE + '/blog/', schema) + HEADER + f'''
   <main id="main">
     <section class="blog-hero">
       <div class="container">
-        <div class="section-kicker"><span class="kicker-icon">✳</span> SHUVROLABS BLOG</div>
+        <div class="eyebrow">ShuvroLabs Blog</div>
         <h1>ওয়েবসাইট, টেক আর ডিজিটাল মার্কেটিং — সহজ বাংলায়।</h1>
         <p>ছোট ব্যবসা, ছাত্র আর নতুন উদ্যোক্তাদের জন্য প্র্যাকটিক্যাল গাইড। যা নিজেরা কাজ করে শিখেছি, তাই লিখি।</p>
       </div>

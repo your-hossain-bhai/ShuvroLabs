@@ -95,16 +95,16 @@ def header(active=''):
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="ShuvroLabs home">
         <img class="brand-mark" src="/assets/shuvrolabs-mark-dark.png" alt="" width="40" height="36" />
-        <span class="brand-name">ShuvroLabs<small>Digital Service Company</small></span>
+        <span class="brand-name">ShuvroLabs<small>Your Vision. Our Creation.</small></span>
       </a>
       <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         <div class="nav-pill">
           {nav_link('/', 'Home', 'home', active)}
           <div class="nav-item has-mega">
             <a class="nav-link" href="/services/"{svc_cur}>Services</a><button class="mega-toggle" type="button" aria-expanded="false" aria-label="Show all services">{ic('chev')}</button>
-            <div class="mega"><div class="mega-grid">{mega}</div>
+            <div class="mega"><div class="mega-panel"><div class="mega-grid">{mega}</div>
               <div class="mega-foot"><span>Not sure what you need? We'll help you pick.</span><a class="btn btn-primary btn-sm" href="/contact/">Get a free plan {ic('arrow')}</a></div>
-            </div>
+            </div></div>
           </div>
           {nav_link('/#work', 'Work', 'work', active)}
           {nav_link('/#pricing', 'Pricing', 'pricing', active)}
@@ -138,6 +138,7 @@ def footer(guides='', cta=True):
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand brand-light" href="/" aria-label="ShuvroLabs home"><img class="brand-mark" src="/assets/shuvrolabs-mark.png" alt="" width="40" height="36" /><span class="brand-name">ShuvroLabs<small>Digital Service Company</small></span></a>
+          <p class="footer-motto">Your Vision. <span>Our Creation.</span></p>
           <p>ShuvroLabs is a digital service company in Chattogram, Bangladesh. We build websites and apps, design brands, edit videos and run marketing for growing businesses.</p>
           <ul class="footer-contact">
             <li>{ic('mail')}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
@@ -150,7 +151,7 @@ def footer(guides='', cta=True):
         <div class="footer-col"><h4>Services</h4>{svc}</div>
         {guides_col}
       </div>
-      <div class="footer-bottom"><span>© <span class="js-year">2026</span> ShuvroLabs. All rights reserved.</span><div class="footer-social"><a href="{FB}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#top">Back to top ↑</a></div></div>
+      <div class="footer-bottom"><span>© 2025 ShuvroLabs · Your Vision. Our Creation. · All rights reserved.</span><div class="footer-social"><a href="{FB}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#top">Back to top ↑</a></div></div>
     </div>
   </footer>'''
 

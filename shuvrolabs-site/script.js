@@ -159,8 +159,6 @@
     });
   }
 
-  // Year
-  document.querySelectorAll('.js-year').forEach(el => { el.textContent = String(new Date().getFullYear()); });
 
   // ---------- Cursor dot (desktop only) ----------
   if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {

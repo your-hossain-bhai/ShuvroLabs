@@ -57,7 +57,7 @@
 .aff-mini-title{font-weight:700;margin:0 0 10px!important;font-size:16.5px}
 .aff-mini .aff-box{margin:0 0 12px}
 .aff-mini-note{font-size:13.5px!important;line-height:1.6;color:var(--muted);margin:0 0 12px!important}
-.support-mini{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--coffee-soft);border:1px solid var(--paper-line);border-radius:var(--radius-sm);padding:18px 20px;margin:36px 0 0}
+.support-mini{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--paper-line);border-radius:14px;padding:16px 20px;margin:32px 0}
 .support-mini p{margin:0!important;flex:1;min-width:220px;font-size:16.5px;line-height:1.7}
 .article .support-mini .btn{text-decoration:none;font-family:var(--bn)}
 @media(max-width:1000px){.post-grid{grid-template-columns:1fr 1fr}}
@@ -89,3 +89,6 @@
 .article strong,.article h2,.article h3{color:var(--ink)}
 :root:not([data-theme="dark"]) .article strong,:root:not([data-theme="dark"]) .article h2,:root:not([data-theme="dark"]) .article h3{color:#1f1c17}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .article strong,:root:not([data-theme="light"]) .article h2,:root:not([data-theme="light"]) .article h3{color:#f1f3f7}}
+
+.ad-slot{margin:32px 0}
+.ad-slot ins[data-ad-status="unfilled"]{display:none!important}

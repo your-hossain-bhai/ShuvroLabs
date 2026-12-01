@@ -140,12 +140,10 @@ def header(active=''):
           {nav_link('/blog/', 'Blog', 'blog', active)}
           {nav_link('/contact/', 'Contact', 'contact', active)}
         </div>
-        <a href="/#support" class="nav-link nav-mobile-only">Buy me a coffee ☕</a>
         <a href="/contact/" class="btn btn-primary nav-mobile-only">Discuss your project {ic('arrow-up')}</a>
       </nav>
       <div class="header-actions">
         {prefs()}
-        <a class="btn btn-coffee btn-sm" href="/#support" aria-label="Buy me a coffee">{ic('coffee')}<span>Coffee</span></a>
         <a class="btn btn-primary btn-sm header-cta" href="/contact/">Discuss your project {ic('arrow-up')}</a>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
@@ -174,9 +172,8 @@ def footer(guides='', cta=True):
             <li>{ic('call')}<a href="{WA}" target="_blank" rel="noopener noreferrer">{PHONE} (WhatsApp)</a></li>
             <li>{ic('pin')}<span>Chattogram, Bangladesh · Working worldwide</span></li>
           </ul>
-          <a class="btn btn-coffee btn-sm" href="/#support">{ic('coffee')}<span>Buy me a coffee</span></a>
         </div>
-        <div class="footer-col"><h4>Quick links</h4><a href="/">Home</a><a href="/services/">Services</a><a href="/#work">Our work</a><a href="/#pricing">Pricing</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></div>
+        <div class="footer-col"><h4>Quick links</h4><a href="/">Home</a><a href="/services/">Services</a><a href="/#work">Our work</a><a href="/#pricing">Pricing</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/support/">Support us</a></div>
         <div class="footer-col"><h4>Services</h4>{svc}</div>
         {guides_col}
       </div>

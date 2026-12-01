@@ -6,9 +6,9 @@
   --glow:#5b9bff;--cyan:#22d3ee;
   --night:#070b16;--night-2:#0d1426;--night-3:#141d33;--night-line:rgba(255,255,255,.09);--night-text:#aab6cf;
   --navy:#0a1630;--navy-2:#10204a;
-  --bkash:#e2136e;--coffee:#ffdd00;--ok:#16a34a;
+  --bkash:#e2136e;--ok:#16a34a;
   --card:#ffffff;--header-bg:rgba(255,255,255,.9);--solid:#0b1220;--on-solid:#ffffff;
-  --bkash-soft:#fff3f8;--coffee-soft:#fffbea;--brand-line:#d3e0ff;--hero-tint:#e6eeff;--logo-filter:none;
+  --bkash-soft:#fff3f8;--brand-line:#d3e0ff;--hero-tint:#e6eeff;--logo-filter:none;
   --paper:#faf6ee;--paper-2:#f3ede1;--paper-text:#2d2a24;--paper-line:#e7dfcf;
   --radius:20px;--radius-sm:12px;
   --shadow:0 1px 2px rgba(11,18,32,.04),0 8px 24px rgba(11,18,32,.06);
@@ -23,7 +23,7 @@
   --ink:#eef2fb;--text:#c3cde0;--muted:#8d9ab3;--line:#24314d;
   --brand:#5b93ff;--brand-soft:rgba(59,130,246,.16);
   --header-bg:rgba(11,17,32,.88);--solid:#e8eefb;--on-solid:#0b1220;
-  --bkash-soft:rgba(226,19,110,.12);--coffee-soft:rgba(255,221,0,.08);--brand-line:rgba(91,155,255,.32);--hero-tint:rgba(37,99,235,.22);--logo-filter:invert(1) brightness(1.2);
+  --bkash-soft:rgba(226,19,110,.12);--brand-line:rgba(91,155,255,.32);--hero-tint:rgba(37,99,235,.22);--logo-filter:invert(1) brightness(1.2);
   --paper:#14171f;--paper-2:#1a1e28;--paper-text:#d8dce5;--paper-line:#2a3040;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
   --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 24px 60px rgba(0,0,0,.5);
@@ -35,7 +35,7 @@
   --ink:#eef2fb;--text:#c3cde0;--muted:#8d9ab3;--line:#24314d;
   --brand:#5b93ff;--brand-soft:rgba(59,130,246,.16);
   --header-bg:rgba(11,17,32,.88);--solid:#e8eefb;--on-solid:#0b1220;
-  --bkash-soft:rgba(226,19,110,.12);--coffee-soft:rgba(255,221,0,.08);--brand-line:rgba(91,155,255,.32);--hero-tint:rgba(37,99,235,.22);--logo-filter:invert(1) brightness(1.2);
+  --bkash-soft:rgba(226,19,110,.12);--brand-line:rgba(91,155,255,.32);--hero-tint:rgba(37,99,235,.22);--logo-filter:invert(1) brightness(1.2);
   --paper:#14171f;--paper-2:#1a1e28;--paper-text:#d8dce5;--paper-line:#2a3040;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
   --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 24px 60px rgba(0,0,0,.5);
@@ -78,8 +78,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .btn-dark-ghost:hover{background:rgba(255,255,255,.12)}
 .btn-white{background:#fff;color:var(--brand)}
 .btn-white:hover{background:#f1f5ff}
-.btn-coffee{background:var(--coffee);color:#1a1300}
-.btn-coffee:hover{background:#ffe433;box-shadow:0 6px 16px rgba(255,200,0,.35)}
 .btn-bkash{background:var(--bkash);color:#fff}
 .btn-bkash:hover{background:#c80f60}
 .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
@@ -133,7 +131,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .mega-more .ic{width:16px;height:16px}
 .mega-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 14px 14px;padding:14px 16px;border-radius:14px;background:var(--brand-soft);font-size:14.5px;font-weight:600;color:var(--ink)}
 .header-actions{display:flex;align-items:center;gap:8px;flex:none}
-.header-actions .btn-coffee{padding:9px 14px}
 .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
 .menu-toggle span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s}
 .menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -362,17 +359,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 /* ---------- support / coffee ---------- */
 .support-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start}
 .coffee-card,.help-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
-.coffee-card{border-top:5px solid var(--bkash)}
 .coffee-head{display:flex;gap:14px;align-items:center;margin-bottom:22px}
-.coffee-icon{width:52px;height:52px;border-radius:14px;background:var(--bkash-soft);color:var(--bkash);display:grid;place-items:center;flex:none}
-.coffee-icon .ic{width:26px;height:26px}
-.coffee-head h3{font-size:21px}
+.coffee-head h2{font-size:21px}
+.amounts-note{margin:16px 0;color:var(--muted);font-size:15px}
 .coffee-head p{color:var(--muted);font-size:16px}
 .bkash-number{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--bkash-soft);border:1.5px dashed #f4a3c6;border-radius:var(--radius-sm);padding:16px 18px}
 .bkash-number small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bkash)}
 .bkash-number b{font-size:28px;font-weight:800;color:var(--ink);letter-spacing:.01em;font-variant-numeric:tabular-nums}
-.amounts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.amounts span{font-size:14px;font-weight:600;background:var(--soft);border-radius:999px;padding:6px 12px;color:var(--ink)}
 .coffee-steps{margin:0;padding-left:22px;display:grid;gap:6px;font-size:16.5px}
 .coffee-note{margin-top:16px;font-size:14px;color:var(--muted)}
 .copy-status{margin-top:8px;font-size:14px;font-weight:700;color:var(--ok);min-height:1.4em}
@@ -380,7 +373,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .help-card>p{color:var(--muted);margin-bottom:16px}
 .help-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .help-list a{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:var(--radius-sm);transition:border-color .2s,background .2s}
-.help-list a:hover{border-color:var(--brand-3);background:#f8fbff}
+.help-list a:hover{border-color:var(--brand-3);background:var(--brand-soft)}
 .hl-icon{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
 .help-list b{display:block;color:var(--ink);font-size:15.5px}
 .help-list small{color:var(--muted);font-size:14px}
@@ -543,8 +536,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 /* ---------- responsive ---------- */
 @media (max-width:1240px){
   .nav-link{padding:7px 10px;font-size:14px}
-  .header-actions .btn-coffee span{display:none}
-  .header-actions .btn-coffee{padding:9px 11px}
   .need-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:1100px){
@@ -676,7 +667,6 @@ body>.skiptranslate,iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog
   .theme-menu{right:-50px}
 }
 @media (max-width:480px){
-  .header-actions .btn-coffee{display:none}
   .header-actions{gap:6px}
   .icon-btn{min-width:42px;height:42px;padding:0 9px}
 }

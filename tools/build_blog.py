@@ -31,7 +31,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_parts as SP
 import build_site
 
-COFFEE_SVG = SP.ic('coffee')
 HEADER = '  ' + SP.header('blog')
 FOOTER = '  ' + SP.footer(build_site.guides_links(POSTS))
 
@@ -87,8 +86,14 @@ AFF_BY_TAG = {
 AFF_DEFAULT = ('নিজের ওয়েবসাইট শুরু করতে চান? bKash/Nagad-এ পেমেন্ট করা যায় এমন দেশি হোস্টিং:', ['datahostbd', 'bdwebs'])
 
 
-SUPPORT = ('<aside class="support-mini" aria-label="Support ShuvroLabs"><p>এই লেখা কাজে লাগলে একটা কফি খাওয়াতে পারেন। bKash-এ ছোট সাপোর্টও আমাদের ফ্রি গাইড লিখতে সাহায্য করে।</p>'
-           f'<a class="btn btn-coffee btn-sm" href="/#support">{COFFEE_SVG}<span>Buy me a coffee</span></a></aside>')
+SUPPORT = ('<aside class="support-mini" aria-label="Support ShuvroLabs"><p>এই লেখা কাজে লাগলে আমাদের ফ্রি গাইড লেখায় সাপোর্ট করতে পারেন।</p>'
+           '<a class="btn btn-ghost btn-sm" href="/support/">সাপোর্ট করুন</a></aside>')
+
+# manual AdSense unit, shown on blog posts only (the loader script is in head())
+AD_UNIT = '''<div class="ad-slot">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7237759996121208" data-ad-slot="6647235485" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>'''
 
 
 def aff_box(p, body):
@@ -133,6 +138,7 @@ for p in POSTS:
 {body}
 {aff_box(p, body)}
 {SUPPORT}
+{AD_UNIT}
 {related}
         </article>
       </div>
@@ -179,7 +185,7 @@ print('built', len(POSTS) + 1, 'pages')
 
 # sitemap
 latest = max(p.get('updated', p['date']) for p in POSTS)
-urls=[(SITE+'/','1.0',latest),(SITE+'/services/','0.9',latest),(SITE+'/about/','0.7',latest),(SITE+'/contact/','0.8',latest),(SITE+'/blog/','0.8',latest)]+[(f"{SITE}/blog/{p['slug']}/",'0.7',p.get('updated', p['date'])) for p in POSTS]
+urls=[(SITE+'/','1.0',latest),(SITE+'/services/','0.9',latest),(SITE+'/about/','0.7',latest),(SITE+'/contact/','0.8',latest),(SITE+'/blog/','0.8',latest),(SITE+'/support/','0.3',latest)]+[(f"{SITE}/blog/{p['slug']}/",'0.7',p.get('updated', p['date'])) for p in POSTS]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority></url>\n' for u,pr,lm in urls)+'</urlset>\n'
 open(os.path.join(ROOT, 'shuvrolabs-site', 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
 print('sitemap', len(urls))

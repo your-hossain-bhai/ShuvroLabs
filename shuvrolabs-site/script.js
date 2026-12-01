@@ -12,6 +12,9 @@
   };
   // ====================
 
+  // old bookmarks to the homepage support section
+  if (location.pathname === '/' && location.hash === '#support') location.replace('/support/');
+
   document.documentElement.classList.add('js');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -231,7 +234,7 @@
     const label = copyBtn.querySelector('span');
     copyBtn.addEventListener('click', async () => {
       const ok = await copyText(copyBtn.dataset.copy);
-      if (copyStatus) copyStatus.textContent = ok ? 'Number copied. Thank you for the coffee! ☕' : 'Could not copy. Please note the number: 01884-810350';
+      if (copyStatus) copyStatus.textContent = ok ? 'Number copied. Thank you for your support.' : 'Could not copy. Please note the number: 01884-810350';
       if (ok && label) {
         label.textContent = 'Copied!';
         setTimeout(() => { label.textContent = 'Copy number'; }, 2200);

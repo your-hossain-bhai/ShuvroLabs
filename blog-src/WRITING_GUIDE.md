@@ -38,7 +38,7 @@ Then run `python3 tools/build_blog.py`. It rebuilds every blog page, the blog in
   `<div class="aff-box"><a class="aff-btn" data-aff="KEY" href="PLAIN_URL">লেখা <span>↗</span></a></div>`
   Posts without their own affiliate button get a small affiliate box automatically from `tools/build_blog.py` (10 Minute School for `TECH GUIDE`/`VIDEO`, 10 Minute School + DataHost BD for `CAREER`, DataHost BD + BDWebs for the rest).
   If a post has any affiliate button, it must start with
-  `<p class="disclosure">এই লেখার কিছু লিংক affiliate লিংক। সেখান থেকে কিনলে ShuvroLabs সামান্য কমিশন পায়, আপনার দাম বাড়ে না।</p>`
+  `<p class="disclosure">এই লেখার কিছু লিংক আমাদের রেফারেল লিংক: সেখান থেকে কিনলে ShuvroLabs একটা ছোট কমিশন পায়, আপনার দাম একই থাকে।</p>`
 - Closing call to action, matched to the topic, pointing to `/#pricing`, `/#offer`, `/contact/` or `/services/#web` (also `#apps`, `#marketing`, `#seo`, `#branding`, `#video`):
   ```html
   <div class="cta-box">

@@ -80,11 +80,12 @@ AFF_LINKS = {
     'tenms': ('10 Minute School কোর্স', 'https://10ms.io/pXtusR'),
 }
 AFF_BY_TAG = {
-    'TECH GUIDE': ('নতুন স্কিল শিখতে চান?', ['tenms']),
-    'VIDEO': ('ভিডিও এডিটিংসহ নতুন স্কিল শিখতে চান?', ['tenms']),
-    'CAREER': ('ক্যারিয়ারের জন্য নতুন স্কিল শিখতে চান?', ['tenms', 'datahostbd']),
+    'TECH GUIDE': ('নতুন স্কিল শিখতে চান?', '10 Minute School-এ বাংলায় নানা স্কিলের কোর্স আছে, পেমেন্ট করা যায় bKash দিয়ে।', ['tenms']),
+    'VIDEO': ('নতুন স্কিল শিখতে চান?', '10 Minute School-এ বাংলায় নানা স্কিলের কোর্স আছে, পেমেন্ট করা যায় bKash দিয়ে।', ['tenms']),
+    'CAREER': ('ক্যারিয়ারের প্রস্তুতি নিচ্ছেন?', 'স্কিল শেখার জন্য 10 Minute School, আর নিজের পোর্টফোলিও সাইটের জন্য দেশি হোস্টিং।', ['tenms', 'datahostbd']),
 }
-AFF_DEFAULT = ('নিজের ওয়েবসাইট শুরু করতে চান? bKash/Nagad-এ পেমেন্ট করা যায় এমন দেশি হোস্টিং:', ['datahostbd', 'bdwebs'])
+AFF_DEFAULT = ('ওয়েবসাইটের জন্য হোস্টিং খুঁজছেন?', 'এই দুটো বাংলাদেশি হোস্টিং কোম্পানিতে bKash বা Nagad দিয়ে পেমেন্ট করা যায়।', ['datahostbd', 'bdwebs'])
+AFF_NOTE = 'এগুলো আমাদের রেফারেল লিংক: এখান থেকে কিনলে ShuvroLabs একটা ছোট কমিশন পায়, আপনার দাম একই থাকে।'
 
 
 SUPPORT = ('<aside class="support-mini" aria-label="Support ShuvroLabs"><p>এই লেখা কাজে লাগলে আমাদের ফ্রি গাইড লেখায় সাপোর্ট করতে পারেন।</p>'
@@ -100,11 +101,11 @@ AD_UNIT = '''<div class="ad-slot">
 def aff_box(p, body):
     if 'data-aff=' in body:
         return ''
-    label, keys = AFF_BY_TAG.get(p['tag'], AFF_DEFAULT)
+    title, desc, keys = AFF_BY_TAG.get(p['tag'], AFF_DEFAULT)
     links = ''.join(f'<a class="aff-btn" data-aff="{k}" href="{AFF_LINKS[k][1]}">{AFF_LINKS[k][0]} <span>↗</span></a>' for k in keys)
-    return (f'<aside class="aff-mini" aria-label="Affiliate links"><p class="aff-mini-title">{label}</p>'
+    return (f'<aside class="aff-mini" aria-label="Recommended tools"><p class="aff-mini-title">{title}</p><p class="aff-mini-desc">{desc}</p>'
             f'<div class="aff-box">{links}</div>'
-            '<p class="aff-mini-note">এগুলো affiliate লিংক। কিনলে ShuvroLabs সামান্য কমিশন পায়, আপনার দাম বাড়ে না।</p></aside>')
+            f'<p class="aff-mini-note">{AFF_NOTE}</p></aside>')
 
 
 # post pages

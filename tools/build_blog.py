@@ -39,6 +39,7 @@ def head(title, desc, url, extra=''):
     return f'''<!DOCTYPE html>
 <html lang="bn">
 <head>
+  {SP.GTM}
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />

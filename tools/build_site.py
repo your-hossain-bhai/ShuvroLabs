@@ -54,6 +54,7 @@ def main():
         t = open(path, encoding='utf-8').read()
         m = re.search(r'<!-- SITE:HEADER ([a-z]+) -->', t)
         active = m.group(1) if m else ''
+        t = fill(t, 'GTM', '  ' + P.GTM)
         t = fill(t, 'FONTS', '  ' + P.FONTS)
         t = fill(t, 'SPRITE', P.SPRITE)
         t = fill(t, 'HEADER', '  ' + P.header(active))

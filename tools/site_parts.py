@@ -13,6 +13,15 @@ LI = 'https://www.linkedin.com/company/144095780/'
 GH = 'https://github.com/your-hossain-bhai'
 MSG = 'https://m.me/61595728853182'
 
+# Google Tag Manager, loaded on every page (main pages via build_site.py, blog via build_blog.py)
+GTM_ID = 'GTM-KV6Q9372'
+GTM = ("<!-- Google Tag Manager -->\n"
+       "  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+       "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+       "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})"
+       "(window,document,'script','dataLayer','" + GTM_ID + "');</script>\n"
+       "  <!-- End Google Tag Manager -->")
+
 SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>

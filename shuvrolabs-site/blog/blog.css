@@ -56,6 +56,7 @@
 .aff-mini{border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 20px 6px;margin:36px 0 30px;background:var(--card)}
 .aff-mini-title{font-weight:700;margin:0 0 10px!important;font-size:16.5px}
 .aff-mini .aff-box{margin:0 0 12px}
+.aff-mini-desc{font-size:15.5px!important;line-height:1.65;color:var(--muted);margin:0 0 14px!important}
 .aff-mini-note{font-size:13.5px!important;line-height:1.6;color:var(--muted);margin:0 0 12px!important}
 .support-mini{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--paper-line);border-radius:14px;padding:16px 20px;margin:32px 0}
 .support-mini p{margin:0!important;flex:1;min-width:220px;font-size:16.5px;line-height:1.7}
@@ -92,3 +93,5 @@
 
 .ad-slot{margin:32px 0}
 .ad-slot ins[data-ad-status="unfilled"]{display:none!important}
+/* CTA box sits on a dark gradient in every theme: keep its heading white over the article heading colours above */
+.article .cta-box h2,:root .article .cta-box h2{color:#fff!important}

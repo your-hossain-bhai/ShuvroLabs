@@ -10,7 +10,9 @@
     datahostbd: 'https://www.datahostbd.com/?ref=MBSX4OVE',  // DataHost BD: bKash, Nagad, bank
     bdwebs: 'https://cp.bdwebs.com/s/regular-number-44/614',      // BDWebs web hosting (aff 614): bKash, Rocket, Nagad
     tenms: 'https://10ms.io/pXtusR',                           // 10 Minute School: bKash
-    hostinger: 'https://www.hostinger.com/?REFERRALCODE=2N6MDHOSSQEW'  // Hostinger referral: PayPal / wire / Hostinger balance
+    hostinger: 'https://www.hostinger.com/?REFERRALCODE=2N6MDHOSSQEW',  // Hostinger referral: PayPal / wire / Hostinger balance
+    limda: 'https://ap.limda.net/aff.php?aff=229',               // Limda BDIX hosting (aff 229)
+    techdeal: 'https://www.techdeal.com.bd/?tracking=8kej2W990Z2LzbVU1ByVkvPFjoe2x5CA5ZoiqibYW9JMOcTEZqfUPhrThEzRDUtQ'  // TechDeal gadgets; the ?tracking= code works on any techdeal.com.bd product URL
   };
   // ================================================================
 

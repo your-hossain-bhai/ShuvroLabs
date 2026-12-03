@@ -78,13 +78,15 @@ AFF_LINKS = {
     'datahostbd': ('DataHost BD হোস্টিং', 'https://www.datahostbd.com/?ref=MBSX4OVE'),
     'bdwebs': ('BDWebs হোস্টিং', 'https://cp.bdwebs.com/s/regular-number-44/614'),
     'tenms': ('10 Minute School কোর্স', 'https://10ms.io/pXtusR'),
+    'limda': ('Limda হোস্টিং', 'https://ap.limda.net/aff.php?aff=229'),
+    'techdeal': ('TechDeal-এ দেখুন', 'https://www.techdeal.com.bd/?tracking=8kej2W990Z2LzbVU1ByVkvPFjoe2x5CA5ZoiqibYW9JMOcTEZqfUPhrThEzRDUtQ'),
 }
 AFF_BY_TAG = {
     'TECH GUIDE': ('নতুন স্কিল শিখতে চান?', '10 Minute School-এ বাংলায় নানা স্কিলের কোর্স আছে, পেমেন্ট করা যায় bKash দিয়ে।', ['tenms']),
     'VIDEO': ('নতুন স্কিল শিখতে চান?', '10 Minute School-এ বাংলায় নানা স্কিলের কোর্স আছে, পেমেন্ট করা যায় bKash দিয়ে।', ['tenms']),
     'CAREER': ('ক্যারিয়ারের প্রস্তুতি নিচ্ছেন?', 'স্কিল শেখার জন্য 10 Minute School, আর নিজের পোর্টফোলিও সাইটের জন্য দেশি হোস্টিং।', ['tenms', 'datahostbd']),
 }
-AFF_DEFAULT = ('ওয়েবসাইটের জন্য হোস্টিং খুঁজছেন?', 'এই দুটো বাংলাদেশি হোস্টিং কোম্পানিতে bKash বা Nagad দিয়ে পেমেন্ট করা যায়।', ['datahostbd', 'bdwebs'])
+AFF_DEFAULT = ('ওয়েবসাইটের জন্য হোস্টিং খুঁজছেন?', 'এই বাংলাদেশি হোস্টিং কোম্পানিগুলোতে bKash বা Nagad দিয়ে পেমেন্ট করা যায়।', ['datahostbd', 'bdwebs', 'limda'])
 AFF_NOTE = 'এগুলো আমাদের রেফারেল লিংক: এখান থেকে কিনলে ShuvroLabs একটা ছোট কমিশন পায়, আপনার দাম একই থাকে।'
 
 

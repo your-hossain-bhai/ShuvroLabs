@@ -72,42 +72,18 @@ def ld(obj):
 
 os.makedirs(OUT, exist_ok=True)
 
-# Small affiliate box added to post pages whose body has no affiliate button of its own.
-# Keys must exist in shuvrolabs-site/blog/blog.js (AFFILIATE).
-AFF_LINKS = {
-    'datahostbd': ('DataHost BD হোস্টিং', 'https://www.datahostbd.com/?ref=MBSX4OVE'),
-    'bdwebs': ('BDWebs হোস্টিং', 'https://cp.bdwebs.com/s/regular-number-44/614'),
-    'tenms': ('10 Minute School কোর্স', 'https://10ms.io/pXtusR'),
-    'limda': ('Limda হোস্টিং', 'https://ap.limda.net/aff.php?aff=229'),
-    'techdeal': ('TechDeal-এ দেখুন', 'https://www.techdeal.com.bd/?tracking=8kej2W990Z2LzbVU1ByVkvPFjoe2x5CA5ZoiqibYW9JMOcTEZqfUPhrThEzRDUtQ'),
-}
-AFF_BY_TAG = {
-    'TECH GUIDE': ('নতুন স্কিল শিখতে চান?', '10 Minute School-এ বাংলায় নানা স্কিলের কোর্স আছে, পেমেন্ট করা যায় bKash দিয়ে।', ['tenms']),
-    'VIDEO': ('নতুন স্কিল শিখতে চান?', '10 Minute School-এ বাংলায় নানা স্কিলের কোর্স আছে, পেমেন্ট করা যায় bKash দিয়ে।', ['tenms']),
-    'CAREER': ('ক্যারিয়ারের প্রস্তুতি নিচ্ছেন?', 'স্কিল শেখার জন্য 10 Minute School, আর নিজের পোর্টফোলিও সাইটের জন্য দেশি হোস্টিং।', ['tenms', 'datahostbd']),
-}
-AFF_DEFAULT = ('ওয়েবসাইটের জন্য হোস্টিং খুঁজছেন?', 'এই বাংলাদেশি হোস্টিং কোম্পানিগুলোতে bKash বা Nagad দিয়ে পেমেন্ট করা যায়।', ['datahostbd', 'bdwebs', 'limda'])
-AFF_NOTE = 'এগুলো আমাদের রেফারেল লিংক: এখান থেকে কিনলে ShuvroLabs একটা ছোট কমিশন পায়, আপনার দাম একই থাকে।'
-
-
 SUPPORT = ('<aside class="support-mini" aria-label="Support ShuvroLabs"><p>এই লেখা কাজে লাগলে আমাদের ফ্রি গাইড লেখায় সাপোর্ট করতে পারেন।</p>'
            '<a class="btn btn-ghost btn-sm" href="/support/">সাপোর্ট করুন</a></aside>')
+
+AUTHOR = ('<aside class="author-box" aria-label="About the author"><p class="author-name">লিখেছে ShuvroLabs টিম · রিভিউ করেছেন <a href="/about/">Muhammad Hossain</a></p>'
+          '<p>Muhammad Hossain, ShuvroLabs-এর ফাউন্ডার। চট্টগ্রাম থেকে ছোট ব্যবসার জন্য ওয়েবসাইট, অ্যাপ আর ডিজিটাল মার্কেটিংয়ের কাজ করেন। '
+          'প্রতিটা লেখা প্রকাশের আগে তিনি পড়ে দেখেন। কোনো তথ্য ভুল বা পুরোনো মনে হলে <a href="/contact/">জানান</a>, আমরা ঠিক করে দেব।</p></aside>')
 
 # manual AdSense unit, shown on blog posts only (the loader script is in head())
 AD_UNIT = '''<div class="ad-slot">
 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7237759996121208" data-ad-slot="6647235485" data-ad-format="auto" data-full-width-responsive="true"></ins>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>'''
-
-
-def aff_box(p, body):
-    if 'data-aff=' in body:
-        return ''
-    title, desc, keys = AFF_BY_TAG.get(p['tag'], AFF_DEFAULT)
-    links = ''.join(f'<a class="aff-btn" data-aff="{k}" href="{AFF_LINKS[k][1]}">{AFF_LINKS[k][0]} <span>↗</span></a>' for k in keys)
-    return (f'<aside class="aff-mini" aria-label="Recommended tools"><p class="aff-mini-title">{title}</p><p class="aff-mini-desc">{desc}</p>'
-            f'<div class="aff-box">{links}</div>'
-            f'<p class="aff-mini-note">{AFF_NOTE}</p></aside>')
 
 
 # post pages
@@ -122,7 +98,8 @@ for p in POSTS:
         'headline': p['title'], 'description': p['desc'], 'inLanguage': 'bn',
         'datePublished': p['date'], 'dateModified': p.get('updated', p['date']), 'mainEntityOfPage': url,
         'image': f'{SITE}/assets/shuvrolabs-original.png',
-        'author': {'@type': 'Organization', 'name': 'ShuvroLabs', 'url': SITE + '/'},
+        'author': {'@type': 'Organization', 'name': 'ShuvroLabs', 'url': SITE + '/about/'},
+        'editor': {'@type': 'Person', 'name': 'Muhammad Hossain', 'jobTitle': 'Founder, ShuvroLabs', 'url': SITE + '/about/'},
         'publisher': {'@type': 'Organization', 'name': 'ShuvroLabs',
                       'logo': {'@type': 'ImageObject', 'url': f'{SITE}/assets/shuvrolabs-original.png'}},
     })
@@ -133,14 +110,14 @@ for p in POSTS:
         <div class="eyebrow"><a href="/blog/">Blog</a> / {p['tag']}</div>
         <h1>{html.escape(p['title'])}</h1>
         <p>{html.escape(p['desc'])}</p>
-        <div class="blog-meta"><span>ShuvroLabs</span><span>{date_bn(p['date'])}</span><span>পড়তে {p['read']}</span></div>
+        <div class="blog-meta"><span>ShuvroLabs টিম</span><span>{date_bn(p['date'])}</span><span>পড়তে {p['read']}</span></div>
       </div>
     </section>
     <section class="article-wrap">
       <div class="container">
         <article class="article">
 {body}
-{aff_box(p, body)}
+{AUTHOR}
 {SUPPORT}
 {AD_UNIT}
 {related}
@@ -189,7 +166,7 @@ print('built', len(POSTS) + 1, 'pages')
 
 # sitemap
 latest = max(p.get('updated', p['date']) for p in POSTS)
-urls=[(SITE+'/','1.0',latest),(SITE+'/services/','0.9',latest),(SITE+'/about/','0.7',latest),(SITE+'/contact/','0.8',latest),(SITE+'/blog/','0.8',latest),(SITE+'/support/','0.3',latest)]+[(f"{SITE}/blog/{p['slug']}/",'0.7',p.get('updated', p['date'])) for p in POSTS]
+urls=[(SITE+'/','1.0',latest),(SITE+'/services/','0.9',latest),(SITE+'/about/','0.7',latest),(SITE+'/contact/','0.8',latest),(SITE+'/blog/','0.8',latest),(SITE+'/support/','0.3',latest),(SITE+'/privacy/','0.3',latest)]+[(f"{SITE}/blog/{p['slug']}/",'0.7',p.get('updated', p['date'])) for p in POSTS]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority></url>\n' for u,pr,lm in urls)+'</urlset>\n'
 open(os.path.join(ROOT, 'shuvrolabs-site', 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
 print('sitemap', len(urls))

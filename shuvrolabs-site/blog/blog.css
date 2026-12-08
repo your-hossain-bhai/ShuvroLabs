@@ -95,3 +95,7 @@
 .ad-slot ins[data-ad-status="unfilled"]{display:none!important}
 /* CTA box sits on a dark gradient in every theme: keep its heading white over the article heading colours above */
 .article .cta-box h2,:root .article .cta-box h2{color:#fff!important}
+.author-box{border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 20px;margin:36px 0 24px;background:var(--card);font-family:var(--bn)}
+.author-box p{font-size:15.5px!important;line-height:1.7;color:var(--muted);margin:0!important}
+.author-box .author-name{font-weight:700;color:var(--text);margin:0 0 8px!important}
+.article .author-box{background:var(--paper-2);border-color:var(--paper-line)}

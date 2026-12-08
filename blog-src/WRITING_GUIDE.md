@@ -27,6 +27,8 @@ Then run `python3 tools/build_blog.py`. It rebuilds every blog page, the blog in
 - Facts: check anything about the present (prices, policies, how a platform works) with a web search first. Give prices only as approximate ranges and say they change. Never invent statistics, quotes, reviews, clients or results.
 - Halal only: no betting, alcohol, adult, interest-based lending promotion.
 - One post must not repeat a topic already in `posts.json`.
+- Quality over volume (Google AdSense and Search reject thin, mass-produced content): each post must answer one real question in depth, include at least one concrete worked example, table or checklist a reader can use, and must not be a reworded version of a generic article. If a topic can't be done well with verifiable facts, skip it.
+- Never claim ShuvroLabs client results, case studies or personal experience unless the owner supplied them.
 
 ## Allowed HTML building blocks
 
@@ -37,7 +39,7 @@ Then run `python3 tools/build_blog.py`. It rebuilds every blog page, the blog in
 - Affiliate button (only these keys exist in `shuvrolabs-site/blog/blog.js`: `datahostbd`, `bdwebs`, `limda`, `tenms`, `techdeal`, `hostinger`; prefer the local ones, which pay in BDT, over `hostinger`):
   `<div class="aff-box"><a class="aff-btn" data-aff="KEY" href="PLAIN_URL">লেখা <span>↗</span></a></div>`
   `techdeal` (gadgets and accessories) fits a post that recommends a product TechDeal sells; for a specific product, link that product page with `?tracking=` plus the code in `blog.js` instead of `data-aff`.
-  Posts without their own affiliate button get a small affiliate box automatically from `tools/build_blog.py` (10 Minute School for `TECH GUIDE`/`VIDEO`, 10 Minute School + DataHost BD for `CAREER`, DataHost BD + BDWebs for the rest).
+  Add an affiliate button only when the post genuinely recommends that product; most posts need none. The build no longer adds affiliate boxes automatically.
   If a post has any affiliate button, it must start with
   `<p class="disclosure">এই লেখার কিছু লিংক আমাদের রেফারেল লিংক: সেখান থেকে কিনলে ShuvroLabs একটা ছোট কমিশন পায়, আপনার দাম একই থাকে।</p>`
 - Closing call to action, matched to the topic, pointing to `/#pricing`, `/#offer`, `/contact/` or `/services/#web` (also `#apps`, `#marketing`, `#seo`, `#branding`, `#video`):

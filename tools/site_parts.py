@@ -182,11 +182,11 @@ def footer(guides='', cta=True):
             <li>{ic('pin')}<span>Chattogram, Bangladesh · Working worldwide</span></li>
           </ul>
         </div>
-        <div class="footer-col"><h4>Quick links</h4><a href="/">Home</a><a href="/services/">Services</a><a href="/#work">Our work</a><a href="/#pricing">Pricing</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/support/">Support us</a></div>
+        <div class="footer-col"><h4>Quick links</h4><a href="/">Home</a><a href="/services/">Services</a><a href="/#work">Our work</a><a href="/#pricing">Pricing</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/support/">Support us</a><a href="/privacy/">Privacy Policy</a></div>
         <div class="footer-col"><h4>Services</h4>{svc}</div>
         {guides_col}
       </div>
-      <div class="footer-bottom"><span>© 2025 ShuvroLabs · Your Vision. Our Creation. · All rights reserved.</span><div class="footer-social"><a href="{FB}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#top">Back to top ↑</a></div></div>
+      <div class="footer-bottom"><span>© 2025 ShuvroLabs · Your Vision. Our Creation. · All rights reserved.</span><div class="footer-social"><a href="{FB}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/privacy/">Privacy</a><a href="#top">Back to top ↑</a></div></div>
     </div>
   </footer>'''
 

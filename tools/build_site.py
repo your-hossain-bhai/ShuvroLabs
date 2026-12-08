@@ -11,7 +11,7 @@ import site_parts as P
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_DIR = os.path.join(ROOT, 'shuvrolabs-site')
-PAGES = ['index.html', 'services/index.html', 'about/index.html', 'contact/index.html', 'support/index.html']
+PAGES = ['index.html', 'services/index.html', 'about/index.html', 'contact/index.html', 'support/index.html', 'privacy/index.html']
 # pages that already end with their own big call to action
 NO_FOOTER_CTA = {'index.html'}
 

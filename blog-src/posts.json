@@ -1,5 +1,13 @@
 [
   {
+    "slug": "professional-email-custom-domain",
+    "tag": "WEBSITE",
+    "title": "প্রফেশনাল ইমেইল (info@yourdomain.com) কীভাবে খুলবেন",
+    "desc": "নিজের ডোমেইনে ইমেইল খোলার তিন উপায়, আনুমানিক খরচের তুলনা, সেটআপের ধাপ আর স্প্যাম এড়াতে SPF, DKIM, DMARC বসানোর সহজ গাইড।",
+    "read": "৬ মিনিট",
+    "date": "2026-12-10"
+  },
+  {
     "slug": "google-search-console-setup",
     "tag": "WEBSITE",
     "title": "Google Search Console সেটআপ গাইড: সাইট যোগ, ভেরিফাই আর প্রথম রিপোর্ট",

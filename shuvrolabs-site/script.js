@@ -1,6 +1,13 @@
 (() => {
   'use strict';
 
+  // Client portal: Supabase invite and password-reset emails land on the site root by default.
+  // Send those links on to the portal's activation page, keeping the token in the hash.
+  if (!location.pathname.startsWith('/portal/') && /(^|[#&])(type=(invite|recovery|signup|magiclink)|error_code=)/.test(location.hash)) {
+    location.replace('/portal/activate/' + (/type=recovery/.test(location.hash) ? '?mode=reset' : '') + location.hash);
+    return;
+  }
+
   // ===== SETTINGS =====
   const CONFIG = {
     // WhatsApp number in international format, digits only.

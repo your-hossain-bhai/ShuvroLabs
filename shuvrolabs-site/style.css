@@ -673,3 +673,8 @@ body>.skiptranslate,iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog
 /* brand film (homepage) */
 .film-frame{max-width:960px;margin:0 auto;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);background:#030509;line-height:0}
 .film-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#030509}
+
+/* ---------- client login link in the header ---------- */
+.header-login{font-size:14.5px;font-weight:600;color:var(--ink);padding:8px 10px;border-radius:10px;white-space:nowrap}
+.header-login:hover{background:var(--brand-soft);color:var(--brand)}
+@media (max-width:1080px){.header-login{display:none}}

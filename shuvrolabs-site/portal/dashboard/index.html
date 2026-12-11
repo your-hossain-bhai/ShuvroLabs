@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard | ShuvroLabs Client Portal</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/portal/portal.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/portal/dashboard/"><img src="/assets/shuvrolabs-mark-dark.png" alt="" width="32" height="28" /><b>ShuvroLabs <span>Client Portal</span></b></a>
+    <a class="account-btn" href="#account" id="account-btn" aria-label="Your account"><span class="avatar" id="avatar" aria-hidden="true">·</span><span id="account-name">Your account</span></a>
+  </header>
+
+  <div class="dash">
+    <nav class="side" aria-label="Portal">
+      <a href="#overview" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</a>
+      <a href="#files"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Files</a>
+      <a href="#invoices"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Invoices<span class="chip chip-warn" id="nav-due" hidden></span></a>
+      <a href="#" id="nav-support" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Support</a>
+      <a href="#account"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</a>
+      <button type="button" class="signout" id="signout"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+    </nav>
+
+    <main class="content" id="main">
+      <div class="page-head" id="overview">
+        <div>
+          <p id="today">&nbsp;</p>
+          <h1 id="greeting">Welcome</h1>
+        </div>
+        <div class="actions">
+          <label class="sr-only" for="project-select">Project</label>
+          <select class="select" id="project-select" hidden></select>
+          <a class="btn btn-ghost btn-sm" id="msg-team" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Message the team</a>
+          <a class="btn btn-primary btn-sm" id="req-change" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Request a change</a>
+        </div>
+      </div>
+
+      <div id="page-alert" hidden></div>
+
+      <div id="loading" class="stack" aria-live="polite">
+        <div class="stats"><div class="skeleton" style="height:128px"></div><div class="skeleton" style="height:128px"></div><div class="skeleton" style="height:128px"></div></div>
+        <div class="skeleton" style="height:360px"></div>
+        <span class="sr-only">Loading your project…</span>
+      </div>
+
+      <div id="empty" class="card center-state" hidden>
+        <h2>Your project space is almost ready</h2>
+        <p>We are setting up your project. Once it is ready, its progress, files and invoices show up here. Questions in the meantime? Message us any time.</p>
+        <a class="btn btn-primary btn-sm" id="empty-wa" href="#" target="_blank" rel="noopener noreferrer">Message the team</a>
+      </div>
+
+      <div id="project" class="stack" style="gap:24px" hidden>
+        <div class="stats">
+          <div class="card stat">
+            <span class="kicker">Overall progress</span>
+            <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="big" id="progress-num">0%</span><span class="sub" id="progress-sub"></span></div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Project progress" id="progress-bar"><span style="width:0"></span></div>
+          </div>
+          <div class="card stat">
+            <span class="kicker">Next milestone</span>
+            <span class="mid" id="next-title">–</span>
+            <span class="sub" id="next-date"></span>
+          </div>
+          <div class="card stat">
+            <span class="kicker">Balance due</span>
+            <span class="big" id="due-amount">৳0</span>
+            <span class="sub" id="due-note"></span>
+          </div>
+        </div>
+
+        <div class="split">
+          <section class="card" aria-labelledby="project-name">
+            <div class="card-head">
+              <div>
+                <h2 id="project-name">Project</h2>
+                <div class="sub" id="project-meta"></div>
+              </div>
+              <span class="chip chip-brand" id="project-status"></span>
+            </div>
+            <ol class="timeline" id="timeline"></ol>
+            <p class="empty" id="timeline-empty" hidden>Milestones will appear here once we plan them with you.</p>
+          </section>
+
+          <div class="col">
+            <section class="waiting" id="waiting" hidden aria-labelledby="waiting-title">
+              <span class="kicker">Waiting on you</span>
+              <h2 id="waiting-title"></h2>
+              <p id="waiting-body"></p>
+              <button class="btn btn-light btn-sm" type="button" data-upload><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Upload files</button>
+            </section>
+            <section class="card" id="files" aria-labelledby="files-title" style="flex:1">
+              <div class="card-head" style="margin-bottom:12px">
+                <h2 id="files-title" style="font-size:17px">Files</h2>
+                <button class="btn btn-ghost btn-sm" type="button" data-upload style="height:38px"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Upload</button>
+              </div>
+              <div id="upload-alert" hidden style="margin-bottom:12px"></div>
+              <ul class="files" id="file-list"></ul>
+              <p class="empty" id="files-empty" hidden>No files yet. Designs and documents we share appear here, and you can upload photos, logos or text for us.</p>
+              <button type="button" class="linklike" id="files-more" hidden style="margin-top:8px;font-size:14px">Show all files</button>
+              <input type="file" id="file-input" multiple hidden accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.ai,.psd,.svg,.mp4,.mov" />
+            </section>
+          </div>
+        </div>
+
+        <section class="card" id="invoices" aria-labelledby="inv-title">
+          <div class="card-head">
+            <h2 id="inv-title">Invoices</h2>
+            <span class="sub">Pay by bKash, Nagad or bank transfer</span>
+          </div>
+          <div class="table-wrap" id="inv-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col" style="width:16%">Invoice</th>
+                  <th scope="col" style="width:30%">Description</th>
+                  <th scope="col" style="width:16%;text-align:right">Amount</th>
+                  <th scope="col" style="width:18%">Status</th>
+                  <th scope="col" style="width:20%"><span class="sr-only">Action</span></th>
+                </tr>
+              </thead>
+              <tbody id="inv-body"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="inv-empty" hidden>No invoices yet.</p>
+        </section>
+      </div>
+
+      <section class="card" id="account" aria-labelledby="acc-title">
+        <div class="card-head">
+          <div>
+            <h2 id="acc-title">Account</h2>
+            <div class="sub" id="acc-email"></div>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="/portal/activate/?mode=reset">Change password</a>
+        </div>
+        <form id="acc-form" class="grid-2" novalidate>
+          <div class="field">
+            <label for="acc-name">Full name</label>
+            <input class="input" id="acc-name" type="text" autocomplete="name" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="acc-phone">Mobile (WhatsApp)</label>
+            <div class="phone"><span>+880</span><input id="acc-phone" type="tel" inputmode="numeric" placeholder="1XXXXXXXXX" autocomplete="tel-national" maxlength="11" /></div>
+          </div>
+          <div style="grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" type="submit" id="acc-save">Save details</button>
+            <div id="acc-alert" hidden style="flex:1;min-width:200px"></div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="/portal/vendor/supabase-2.45.4.js"></script>
+  <script src="/portal/portal-config.js"></script>
+  <script src="/portal/portal.js"></script>
+  <script src="/portal/dashboard.js"></script>
+</body>
+</html>

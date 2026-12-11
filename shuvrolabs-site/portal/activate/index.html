@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Activate your account | ShuvroLabs Client Portal</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/portal/portal.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/portal/"><img src="/assets/shuvrolabs-mark-dark.png" alt="" width="32" height="28" /><b>ShuvroLabs <span>Client Portal</span></b></a>
+    <p>Already set up? <a href="/portal/" style="font-weight:600">Sign in</a></p>
+  </header>
+
+  <main class="activate" id="main">
+    <div class="activate-inner" id="card">
+
+      <div id="loading" class="stack" aria-live="polite">
+        <div class="skeleton" style="height:28px;width:60%"></div>
+        <div class="skeleton" style="height:44px;width:85%"></div>
+        <div class="skeleton" style="height:320px"></div>
+        <span class="sr-only">Checking your invitation…</span>
+      </div>
+
+      <div id="invalid" class="center-state" hidden>
+        <h2>This link has expired</h2>
+        <p id="invalid-text">Invitation and reset links work once and expire after a while. Ask your project manager for a new invite, or reset your password if you already set one up.</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn btn-primary btn-sm" href="/portal/">Go to sign in</a>
+          <a class="btn btn-ghost btn-sm" id="invalid-wa" href="/contact/" target="_blank" rel="noopener noreferrer">Ask for a new invite</a>
+        </div>
+      </div>
+
+      <div id="ready" class="stack" style="gap:28px" hidden>
+        <ol class="steps" aria-label="Steps" id="steps">
+          <li class="done"><span class="dot"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Invite verified</li>
+          <li class="bar on" aria-hidden="true"></li>
+          <li class="now" aria-current="step"><span class="dot">2</span>Your details</li>
+          <li class="bar" aria-hidden="true"></li>
+          <li><span class="dot">3</span>Open dashboard</li>
+        </ol>
+
+        <div>
+          <h1 id="title">Activate your account</h1>
+          <p class="lead" id="lead">Add your details and set a password. After this you sign in with your email and this password.</p>
+        </div>
+
+        <form class="panel" id="form" novalidate>
+          <div id="form-alert" hidden></div>
+          <div class="grid-2" id="details">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input class="input" id="name" type="text" placeholder="Your name" autocomplete="name" maxlength="80" />
+            </div>
+            <div class="field">
+              <label for="phone">Mobile (WhatsApp)</label>
+              <div class="phone"><span>+880</span><input id="phone" type="tel" inputmode="numeric" placeholder="1XXXXXXXXX" autocomplete="tel-national" maxlength="11" /></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <div class="with-tag">
+              <input class="input" id="email" type="email" readonly />
+              <span class="chip chip-ok" id="email-tag">From invite</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="row-between">
+              <label for="pw" id="pw-label">Create password</label>
+              <button type="button" class="linklike" id="pw-toggle" aria-controls="pw">Show</button>
+            </div>
+            <input class="input" id="pw" type="password" placeholder="At least 10 characters" autocomplete="new-password" minlength="10" required aria-describedby="pw-hint" />
+            <div class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <p class="hint" id="pw-hint">Strength: <strong id="pw-strength">Too short</strong> · Use a mix of words, numbers and symbols.</p>
+          </div>
+
+          <label class="check" id="consent-row"><input type="checkbox" id="consent" />I agree to the&nbsp;<a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>&nbsp;and to receive project updates by email and WhatsApp.</label>
+
+          <button class="btn btn-primary btn-block" type="submit" id="submit">Create account and open dashboard</button>
+        </form>
+
+        <p class="lock-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Your password is stored securely and nobody at ShuvroLabs can see it. If you forget it, use "Forgot password?" on the sign-in page.</span></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="/portal/vendor/supabase-2.45.4.js"></script>
+  <script src="/portal/portal-config.js"></script>
+  <script src="/portal/portal.js"></script>
+  <script src="/portal/activate.js"></script>
+</body>
+</html>

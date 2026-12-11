@@ -120,6 +120,10 @@ def nav_link(href, label, key, active):
     return f'<a class="nav-link" href="{href}"{cur}>{label}</a>'
 
 
+import datetime as _dt
+YEAR = _dt.date.today().year
+
+
 def header(active=''):
     mega = ''.join(
         f'<div class="mega-col"><a class="mega-title" href="/services/#{sid}"><span class="mega-ic">{ic(icon)}</span>{title}</a>'
@@ -149,10 +153,12 @@ def header(active=''):
           {nav_link('/blog/', 'Blog', 'blog', active)}
           {nav_link('/contact/', 'Contact', 'contact', active)}
         </div>
+        <a href="/portal/" class="nav-link nav-mobile-only">Client login</a>
         <a href="/contact/" class="btn btn-primary nav-mobile-only">Discuss your project {ic('arrow-up')}</a>
       </nav>
       <div class="header-actions">
         {prefs()}
+        <a class="header-login" href="/portal/">Client login</a>
         <a class="btn btn-primary btn-sm header-cta" href="/contact/">Discuss your project {ic('arrow-up')}</a>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
@@ -182,11 +188,11 @@ def footer(guides='', cta=True):
             <li>{ic('pin')}<span>Chattogram, Bangladesh · Working worldwide</span></li>
           </ul>
         </div>
-        <div class="footer-col"><h4>Quick links</h4><a href="/">Home</a><a href="/services/">Services</a><a href="/#work">Our work</a><a href="/#pricing">Pricing</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/support/">Support us</a><a href="/privacy/">Privacy Policy</a></div>
+        <div class="footer-col"><h4>Quick links</h4><a href="/">Home</a><a href="/services/">Services</a><a href="/#work">Our work</a><a href="/#pricing">Pricing</a><a href="/about/">About us</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/support/">Support us</a><a href="/portal/">Client login</a><a href="/privacy/">Privacy Policy</a></div>
         <div class="footer-col"><h4>Services</h4>{svc}</div>
         {guides_col}
       </div>
-      <div class="footer-bottom"><span>© 2025 ShuvroLabs · Your Vision. Our Creation. · All rights reserved.</span><div class="footer-social"><a href="{FB}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/privacy/">Privacy</a><a href="#top">Back to top ↑</a></div></div>
+      <div class="footer-bottom"><span>© {YEAR} ShuvroLabs · Your Vision. Our Creation. · All rights reserved.</span><div class="footer-social"><a href="{FB}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/privacy/">Privacy</a><a href="#top">Back to top ↑</a></div></div>
     </div>
   </footer>'''
 

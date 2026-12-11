@@ -1,6 +1,13 @@
 (() => {
   'use strict';
 
+  // Client portal: Supabase invite and password-reset emails land on the site root by default.
+  // Send those links on to the portal's activation page, keeping the token in the hash.
+  if (!location.pathname.startsWith('/portal/') && /(^|[#&])(type=(invite|recovery|signup|magiclink)|error_code=)/.test(location.hash)) {
+    location.replace('/portal/activate/' + (/type=recovery/.test(location.hash) ? '?mode=reset' : '') + location.hash);
+    return;
+  }
+
   // ===== SETTINGS =====
   const CONFIG = {
     // WhatsApp number in international format, digits only.
@@ -174,18 +181,6 @@
   document.addEventListener('click', () => closePrefs());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePrefs(); });
 
-  // ---------- Reveal on scroll ----------
-  const revealTargets = document.querySelectorAll('.section-head, .head-row, .svc-card, .need-card, .work-card, .why-card, .ind-card, .step-card, .price-card, .offer-box, .home-posts .post-card, .coffee-card, .help-card, .faq-list, .small-card, .approach, .banner-strip, .story-grid > *');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    revealTargets.forEach(el => el.setAttribute('data-reveal', ''));
-    const io = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('revealed'); obs.unobserve(entry.target); }
-      });
-    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
-    revealTargets.forEach(el => io.observe(el));
-  }
-
   // ---------- Filter tabs ----------
   const setupFilter = (buttonSelector, itemSelector, key, attr) => {
     const buttons = [...document.querySelectorAll(buttonSelector)];
@@ -200,7 +195,6 @@
       items.forEach(item => {
         const groups = (item.getAttribute(attr) || '').split(' ');
         item.hidden = !(selected === 'all' || groups.includes(selected));
-        if (!item.hidden) item.classList.add('revealed');
       });
     }));
   };

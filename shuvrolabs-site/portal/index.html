@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Client sign in | ShuvroLabs</title>
+  <meta name="description" content="Sign in to the ShuvroLabs client portal to follow your project, download files and see invoices." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/portal/portal.css" />
+</head>
+<body>
+  <div class="auth">
+    <section class="auth-aside">
+      <a class="auth-brand" href="/">
+        <img src="/assets/shuvrolabs-mark.png" alt="" width="40" height="36" />
+        <span><b>ShuvroLabs</b><small>Client Portal</small></span>
+      </a>
+      <div class="auth-pitch">
+        <h1>Your project,<br /><span>all in one place.</span></h1>
+        <p>See where your website, app or campaign stands, download files, check invoices and talk to our team, without digging through chats.</p>
+        <ul class="perks">
+          <li><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></i>Live progress for every milestone</li>
+          <li><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></i>Designs, files and handover documents</li>
+          <li><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></i>Invoices and payment history in taka</li>
+        </ul>
+      </div>
+      <p class="auth-foot">Chattogram, Bangladesh · <a href="/">shuvrolabs.tech</a></p>
+    </section>
+
+    <main class="auth-main" id="main">
+      <div class="auth-card" id="card">
+        <!-- sign in -->
+        <div id="signin-view" class="stack">
+          <div>
+            <h2>Welcome back</h2>
+            <p class="lead">Sign in with the email your invitation was sent to.</p>
+          </div>
+          <div id="signin-alert" hidden></div>
+          <form id="signin-form" class="stack" novalidate>
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="input" id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <div class="row-between">
+                <label for="password">Password</label>
+                <button type="button" class="linklike" id="to-forgot">Forgot password?</button>
+              </div>
+              <input class="input" id="password" name="password" type="password" placeholder="Your password" autocomplete="current-password" required />
+            </div>
+            <label class="check"><input type="checkbox" id="remember" checked />Keep me signed in on this device</label>
+            <button class="btn btn-primary btn-block" type="submit" id="signin-btn">Sign in <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </form>
+          <div id="google-wrap" class="stack" hidden>
+            <div class="divider">or</div>
+            <button class="btn btn-ghost btn-block" type="button" id="google-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Continue with Google</button>
+          </div>
+          <div class="note-box">
+            <strong>New client?</strong>
+            <p>Accounts are invite-only. When your project starts, we email you a link to set up your account. No invite yet? <a href="/contact/">Talk to us</a>.</p>
+          </div>
+        </div>
+
+        <!-- forgot password -->
+        <div id="forgot-view" class="stack" hidden>
+          <div>
+            <h2>Reset your password</h2>
+            <p class="lead">Enter your email and we will send you a link to set a new password.</p>
+          </div>
+          <div id="forgot-alert" hidden></div>
+          <form id="forgot-form" class="stack" novalidate>
+            <div class="field">
+              <label for="forgot-email">Email</label>
+              <input class="input" id="forgot-email" type="email" placeholder="you@company.com" autocomplete="email" required />
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="forgot-btn">Send reset link</button>
+          </form>
+          <button type="button" class="linklike" id="to-signin" style="align-self:flex-start;font-size:14px">← Back to sign in</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/portal/vendor/supabase-2.45.4.js"></script>
+  <script src="/portal/portal-config.js"></script>
+  <script src="/portal/portal.js"></script>
+  <script src="/portal/login.js"></script>
+</body>
+</html>

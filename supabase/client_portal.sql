@@ -139,6 +139,12 @@ alter table public.milestones enable row level security;
 alter table public.invoices enable row level security;
 alter table public.project_files enable row level security;
 
+-- Table access for signed-in users. The policies below still limit every row to its owner.
+-- Written out so the portal works even if "Grant API access to new tables automatically" was off.
+grant usage on schema public to authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select on public.projects, public.milestones, public.invoices, public.project_files to authenticated;
+
 drop policy if exists "own profile: read" on public.profiles;
 create policy "own profile: read" on public.profiles
   for select to authenticated using (id = auth.uid());

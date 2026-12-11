@@ -529,6 +529,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .footer-social{display:flex;flex-wrap:wrap;gap:18px}
 .footer-social a:hover{color:#fff}
 
+/* ---------- reveal ---------- */
+.js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js [data-reveal].revealed{opacity:1;transform:none}
 
 /* ---------- responsive ---------- */
 @media (max-width:1240px){
@@ -671,39 +674,7 @@ body>.skiptranslate,iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog
 .film-frame{max-width:960px;margin:0 auto;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);background:#030509;line-height:0}
 .film-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#030509}
 
-/* ---------- design pass, Dec 2026: calmer, less template-like ----------
-   No gradient text, no glow blobs or dot grids, no pill eyebrows,
-   left-aligned section heads, fewer icon tiles. */
-.dark .text-hl,.motto span{color:#8fbcff;background:none;-webkit-text-fill-color:currentColor}
-.motto-dark span{color:var(--brand);background:none;-webkit-text-fill-color:currentColor}
-.dots::before,.glow-a::after,.glow-b::after{content:none}
-
-.chip-dot{background:none;border:0;padding:0;border-radius:0;font-size:12.5px;letter-spacing:.1em;gap:10px}
-.chip-dot::before{width:22px;height:2px;border-radius:0}
-.dark .chip-dot{background:none;border:0}
-
-.section-head{margin:0 0 44px;text-align:left;max-width:720px}
-.section-head h2{letter-spacing:-.03em}
-.final-cta .section-head,.page-hero .section-head{text-align:center;margin-left:auto;margin-right:auto}
-
-.why-grid{gap:0 40px}
-.why-card{background:none;border:0;border-top:1px solid var(--night-line);border-radius:0;padding:26px 0 30px}
-.why-card:hover{transform:none;border-color:var(--night-line)}
-.why-top{margin-bottom:14px}
-.why-num{background:none;border:0;padding:0;font-size:13px}
-
-.ind-grid{gap:0 36px}
-.ind-card{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0}
-.ind-card:hover{transform:none;box-shadow:none;border-color:var(--line)}
-.ind-card div b{font-size:16px}
-
-.step-ic{display:none}
-.step-top{justify-content:flex-start}
-.step-no{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--brand)}
-
-.svc-card:hover,.step-card:hover,.work-card:hover{transform:none}
-
+/* ---------- client login link in the header ---------- */
 .header-login{font-size:14.5px;font-weight:600;color:var(--ink);padding:8px 10px;border-radius:10px;white-space:nowrap}
 .header-login:hover{background:var(--brand-soft);color:var(--brand)}
 @media (max-width:1080px){.header-login{display:none}}
-@media (max-width:860px){.ind-grid{gap:0 24px}}
